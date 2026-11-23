@@ -383,6 +383,11 @@ a.chip:hover { border-color: var(--brand); color: var(--brand); }
 .brand-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
 .brand-tile { background: #fff; border: 1px solid var(--line); border-radius: 10px; height: 68px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 15px; color: #334155; letter-spacing: .02em; transition: .2s; text-align: center; padding: 0 8px; }
 .brand-tile:hover { border-color: var(--brand); color: var(--brand); box-shadow: var(--shadow-sm); }
+.brand-logo { display: block; max-width: 78%; max-height: 34px; width: auto; height: auto; object-fit: contain; transition: transform .2s; }
+.brand-logo.mono { filter: brightness(0); opacity: .82; }
+.brand-tile:hover .brand-logo { transform: scale(1.06); }
+.brand-tile-lg { height: 92px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; }
+.brand-tile-lg .brand-logo { max-height: 32px; }
 .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .testi { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .testi p { font-size: 15px; color: var(--text); }

@@ -9,6 +9,8 @@ import { getAllProducts, getCategories, getBrands, toCard } from "@/lib/products
 import { prisma } from "@/lib/db";
 import { hasPrice, rupee } from "@/lib/pricing";
 import { SITE, DESKS, waLink, deskHref } from "@/data/site";
+import BrandLogo from "@/components/BrandLogo";
+import { brandLogo } from "@/data/brand-logos";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -59,7 +61,9 @@ export default async function Home() {
   const shown = new Set(featured.map((p) => p.slug));
   const best = [...all].filter((p) => ownImg(p) && !shown.has(p.slug)).sort((a, b) => b.salesCount - a.salesCount || b.views - a.views || b.stock - a.stock).slice(0, 8);
   const fresh = [...all].filter(ownImg).sort((a, b) => b.createdAt - a.createdAt).slice(0, 5);
-  const topBrands = brands.filter((b) => b.count).concat(brands.filter((b) => !b.count)).slice(0, 24);
+  // Showcase: brands with a logo first (stocked ones leading), then the rest.
+  const rank = (b) => (brandLogo(b.slug) ? 0 : 2) + (b.count ? 0 : 1);
+  const topBrands = [...brands].sort((a, b) => rank(a) - rank(b)).slice(0, 24);
 
   return (
     <>
@@ -214,7 +218,7 @@ export default async function Home() {
             <Link href="/brands" className="link-arrow">All brands <Icon name="arrow" size={15} /></Link>
           </div>
           <div className="brand-grid">
-            {topBrands.map((b) => <Link key={b.slug} href={`/brand/${b.slug}`} className="brand-tile">{b.name}</Link>)}
+            {topBrands.map((b) => <Link key={b.slug} href={`/brand/${b.slug}`} className="brand-tile" title={b.name}><BrandLogo slug={b.slug} name={b.name} /></Link>)}
           </div>
         </div>
       </section>

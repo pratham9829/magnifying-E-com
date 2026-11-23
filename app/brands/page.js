@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import BrandLogo from "@/components/BrandLogo";
 import { getBrands } from "@/lib/products";
 
 export const metadata = { title: "All brands", description: "Authorized IT hardware brands distributed by Magnifying Solutions: HP, Dell, Lenovo, Intel, Seagate, SanDisk, Hikvision and more.", alternates: { canonical: "/brands" } };
@@ -26,8 +27,8 @@ export default async function Brands() {
               <h3 style={{ color: "var(--brand)" }}>{k}</h3>
               <div className="brand-grid">
                 {groups[k].map((b) => (
-                  <Link key={b.slug} href={`/brand/${b.slug}`} className="brand-tile" style={{ height: 78, display: "flex", flexDirection: "column", justifyContent: "center", gap: 2 }}>
-                    {b.name}
+                  <Link key={b.slug} href={`/brand/${b.slug}`} className="brand-tile brand-tile-lg" title={b.name}>
+                    <BrandLogo slug={b.slug} name={b.name} />
                     <small className="muted" style={{ fontSize: 11.5, fontWeight: 500, fontFamily: "var(--sans)" }}>{b.count ? `${b.count} product${b.count > 1 ? "s" : ""}` : "On request"}</small>
                   </Link>
                 ))}
