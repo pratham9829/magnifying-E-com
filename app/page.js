@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import Configurator from "@/components/Configurator";
+import HeroDeals from "@/components/HeroDeals";
 import ProductImage from "@/components/ProductImage";
 import { ProductGrid } from "@/components/ProductCard";
 import RecentlyViewed from "@/components/RecentlyViewed";
@@ -42,8 +43,15 @@ export default async function Home() {
   ]);
   const by = (slug) => all.find((p) => p.slug === slug);
   // Prefer products with self-hosted official photos for the visual sections.
-  const ownImg = (p) => p.img?.startsWith("/products/") || p.img?.startsWith("/uploads/") || p.img?.startsWith("http");
-  const heroTiles = ["hp-smart-tank-585-all-in-one-printer-dark-surf-blue", "sandisk-extreme-pro-portable-ssd-1tb", "seagate-skyhawk-4tb-surveillance-hard-disk", "hp-laserjet-pro-mfp-m126nw-plus-printer"].map(by).filter(Boolean);
+  // ("/uploads/products/…" are the old megajaipur.com paths, which are blocked; admin uploads are "/uploads/<file>")
+  const ownImg = (p) => !!p.img && (p.img.startsWith("/products/") || p.img.startsWith("http") || (p.img.startsWith("/uploads/") && !p.img.startsWith("/uploads/products/")));
+  // Hero carousel: products tagged "hero" in the admin, then real deals with photos, then top picks.
+  const heroPicks = ["hp-smart-tank-585-all-in-one-printer-dark-surf-blue", "sandisk-extreme-pro-portable-ssd-1tb", "hp-laserjet-pro-mfp-4104dw-printer", "seagate-skyhawk-4tb-surveillance-hard-disk", "hp-smart-tank-750-all-in-one-printer", "sandisk-extreme-portable-ssd-1tb", "hp-laserjet-pro-mfp-m126nw-plus-printer", "seagate-one-touch-2tb-portable-external-hdd"];
+  const heroSlides = [
+    ...all.filter((p) => p.tags.includes("hero") && ownImg(p)),
+    ...all.filter((p) => p.wasPrice > p.price && ownImg(p)),
+    ...heroPicks.map(by).filter(Boolean),
+  ].filter((p, i, arr) => arr.findIndex((x) => x.slug === p.slug) === i).slice(0, 8);
 
   const featuredPicks = ["hp-laserjet-pro-mfp-4104dw-printer", "hp-smart-tank-750-all-in-one-printer", "sandisk-extreme-portable-ssd-1tb", "seagate-one-touch-2tb-portable-external-hdd", "hp-laser-mfp-323sdnw-printer", "sandisk-ultra-microsd-256gb", "seagate-skyhawk-2tb-surveillance-hard-disk", "hp-smart-tank-580-all-in-one-printer"];
   const featured = [...all.filter((p) => p.tags.includes("featured") && ownImg(p)), ...featuredPicks.map(by).filter(Boolean)].slice(0, 8);
@@ -55,42 +63,9 @@ export default async function Home() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="hero">
-        <div className="wrap">
-          <div>
-            <span className="eyebrow" style={{ color: "#67e8f9" }}>B2B &amp; retail · Jaipur · Since {SITE.since}</span>
-            <h1>Your complete <em>IT hardware</em> &amp; technology partner</h1>
-            <p className="lead">
-              Laptops, printers, CCTV, networking, storage and components from 150+ authorized brands — live counter
-              stock, GST invoices, dealer pricing and same-day dispatch from our Jaipur warehouse.
-            </p>
-            <div className="hero-cta">
-              <Link href="/categories" className="btn btn-primary" style={{ padding: "13px 22px" }}><Icon name="grid" size={18} /> Shop products</Link>
-              <Link href="/quotation" className="btn btn-ghost-light" style={{ padding: "13px 22px" }}><Icon name="file" size={18} /> Request a quote</Link>
-            </div>
-            <div className="hero-badges">
-              <span><Icon name="shield" size={16} /> Authorized stock</span>
-              <span><Icon name="receipt" size={16} /> GST invoice</span>
-              <span><Icon name="truck" size={16} /> Same-day dispatch</span>
-            </div>
-            <div className="quickfind" style={{ marginTop: 26 }}>
-              <span>Popular:</span>
-              {QUICK.map(([l, q]) => <Link key={l} href={`/search?q=${encodeURIComponent(q)}`}>{l}</Link>)}
-            </div>
-          </div>
-          <div className="hero-visual">
-            {heroTiles.map((p) => (
-              <Link key={p.slug} href={`/product/${p.slug}`} className="hero-tile">
-                <div className="img"><ProductImage product={p} eager /></div>
-                <small>{p.brand}</small>
-                <strong>{p.name.length > 48 ? p.name.slice(0, 46) + "…" : p.name}</strong>
-                <span style={{ fontWeight: 700, color: "var(--brand)", fontSize: 14 }}>{hasPrice(p) ? rupee(p.price) : "Get best price →"}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* HERO — best deals carousel */}
+      <h1 className="sr-only">Magnifying ECOM — your complete IT hardware &amp; technology partner in Jaipur</h1>
+      <HeroDeals slides={heroSlides.map(toCard)} quick={QUICK} />
 
       {/* TRUST */}
       <section className="trustbar">
