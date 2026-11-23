@@ -44,7 +44,7 @@ export default function Header({ viewer, categories }) {
       <div className="topstrip">
         <div className="wrap">
           <span><i className="dot" /> Same-day dispatch from Jaipur · GST invoice on every order</span>
-          <span style={{ gap: 18 }}>
+          <span className="hide-sm" style={{ gap: 18 }}>
             <a href={`tel:${SITE.callSales.tel}`} className="hide-sm"><Icon name="telephone" size={13} /> Sales {SITE.callSales.label}</a>
             <Link href="/track-order" className="hide-sm"><Icon name="truck" size={13} /> Track order</Link>
             <Link href="/dealer-register"><Icon name="building" size={13} /> Become a dealer</Link>
@@ -62,14 +62,14 @@ export default function Header({ viewer, categories }) {
               <Icon name="whatsapp" size={21} />
               <span className="hact-label"><small>Support</small>WhatsApp</span>
             </a>
-            <Link className="hact" href={accountHref} aria-label={viewer ? "My account" : "Sign in"}>
+            <Link className="hact hact-hide-sm" href={accountHref} aria-label={viewer ? "My account" : "Sign in"}>
               <Icon name="user" size={20} />
               <span className="hact-label">
                 <small>{viewer ? (viewer.role === "DEALER" ? "Dealer" : viewer.role === "ADMIN" ? "Admin" : "Hello") : "Account"}</small>
                 {viewer ? viewer.name.split(" ")[0] : "Sign in"}
               </span>
             </Link>
-            <Link className="hact" href="/wishlist" aria-label={`Wishlist, ${wishlist.slugs.length} items`}>
+            <Link className="hact hact-hide-sm" href="/wishlist" aria-label={`Wishlist, ${wishlist.slugs.length} items`}>
               <Icon name="heart" size={20} />
               {wishlist.slugs.length > 0 && <span className="count">{wishlist.slugs.length}</span>}
               <span className="hact-label hact-hide-sm"><small>Saved</small>Wishlist</span>

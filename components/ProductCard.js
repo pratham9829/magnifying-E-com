@@ -58,12 +58,13 @@ export default function ProductCard({ product: p }) {
       </div>
       <div className="pcard-foot">
         <button className="btn btn-primary btn-sm" onClick={() => cart.add(p.slug, 1, p)}><Icon name="cart" size={15} /> Add to cart</button>
-        <Link className="btn btn-outline btn-sm" href={href}>Details</Link>
+        <Link className="btn btn-outline btn-sm pcard-details" href={href}>Details</Link>
       </div>
     </article>
   );
 }
 
-export function ProductGrid({ products, cols = 4 }) {
-  return <div className={`grid grid-${cols}`}>{products.map((p) => <ProductCard key={p.slug} product={p} />)}</div>;
+// `scroll`: on phones the grid becomes a horizontal swipe row (keeps long pages short).
+export function ProductGrid({ products, cols = 4, scroll = false }) {
+  return <div className={`grid grid-${cols}${scroll ? " grid-scroll" : ""}`}>{products.map((p) => <ProductCard key={p.slug} product={p} />)}</div>;
 }

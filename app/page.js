@@ -129,7 +129,7 @@ export default async function Home() {
             <div><span className="eyebrow">Featured products</span><h2>Popular with offices &amp; resellers</h2></div>
             <Link href="/search" className="link-arrow">View all products <Icon name="arrow" size={15} /></Link>
           </div>
-          <ProductGrid products={featured.map(toCard)} cols={4} />
+          <ProductGrid products={featured.map(toCard)} cols={4} scroll />
         </div>
       </section>
 
@@ -145,7 +145,7 @@ export default async function Home() {
               </div>
               <Link href="/deals" className="link-arrow">All deals <Icon name="arrow" size={15} /></Link>
             </div>
-            <ProductGrid products={deals.map(toCard)} cols={4} />
+            <ProductGrid products={deals.map(toCard)} cols={4} scroll />
           </div>
         </section>
       )}
@@ -157,7 +157,7 @@ export default async function Home() {
             <div><span className="eyebrow">Best selling</span><h2>What our customers re-order</h2></div>
             <Link href="/search?sort=best" className="link-arrow">See best sellers <Icon name="arrow" size={15} /></Link>
           </div>
-          <ProductGrid products={best.map(toCard)} cols={4} />
+          <ProductGrid products={best.map(toCard)} cols={4} scroll />
         </div>
       </section>
 
@@ -197,7 +197,7 @@ export default async function Home() {
             <div><span className="eyebrow">New arrivals</span><h2>Just landed in stock</h2></div>
             <Link href="/search?sort=new" className="link-arrow">All new arrivals <Icon name="arrow" size={15} /></Link>
           </div>
-          <ProductGrid products={fresh.map(toCard)} cols={5} />
+          <ProductGrid products={fresh.map(toCard)} cols={5} scroll />
         </div>
       </section>
 
