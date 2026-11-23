@@ -3,7 +3,7 @@ export default function manifest() {
   return {
     name: "Magnifying ECOM — IT Hardware",
     short_name: "Magnifying ECOM",
-    description: "Authorized IT hardware distributor in Jaipur — laptops, printers, CCTV, networking and storage.",
+    description: "Authorized IT hardware distributor in Kota, Rajasthan — laptops, printers, CCTV, networking and storage.",
     start_url: "/",
     display: "standalone",
     background_color: "#f8fafc",

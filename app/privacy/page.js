@@ -1,4 +1,5 @@
 import Policy from "@/components/Policy";
+import { SITE } from "@/data/site";
 
 export const metadata = { title: "Privacy policy" };
 
@@ -26,7 +27,7 @@ export default function Page() {
           "Your cart is stored in your own browser so it survives a page refresh. It is not sent to us until you place an order.",
         ] },
         { h: "Your choices", p: [
-          "Ask us at sales@megajaipur.com to see, correct or delete your information, or to stop WhatsApp updates.",
+          `Ask us at ${SITE.email} to see, correct or delete your information, or to stop WhatsApp updates.`,
         ] },
       ]}
     />

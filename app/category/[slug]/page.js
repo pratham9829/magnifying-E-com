@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   if (!c) return { title: "Category not found" };
   return {
     title: `${c.name} — buy online at dealer rates`,
-    description: `${c.name}: ${c.blurb}. Authorized stock, GST invoice and same-day dispatch from Jaipur.`,
+    description: `${c.name}: ${c.blurb}. Authorized stock, GST invoice and same-day dispatch from Kota.`,
     alternates: { canonical: `/category/${slug}` },
     openGraph: { title: `${c.name} | Magnifying ECOM`, url: `/category/${slug}` },
   };

@@ -12,18 +12,17 @@ export const SITE = {
   counterPhone: { label: "+91 77338 84000", tel: "+917733884000" },
   whatsapp: "917733884000",
   whatsappSales: { label: "+91 70738 88300", num: "917073888300" },
-  jaipur: {
-    title: "Jaipur — warehouse & counter",
-    address: "22 Godown, Sudarshanpura Industrial Area, Jaipur, Rajasthan 302006",
+  city: "Kota",
+  // Head office, counter and dispatch point — Kota, Rajasthan.
+  kota: {
+    title: "Kota — head office & counter",
+    street: "349, Shopping Center, Near Jain Mandir",
+    postalCode: "324007",
+    address: "349, Shopping Center, Near Jain Mandir, Kota, Rajasthan 324007",
     phone: "+91 77338 84000",
     tel: "+917733884000",
-    map: "https://www.google.com/maps/search/?api=1&query=22+Godown+Sudarshanpura+Industrial+Area+Jaipur",
-  },
-  kota: {
-    title: "Kota — retail counter",
-    address: "349, Shopping Center, Near Jain Mandir, Kota, Rajasthan 324007",
     whatsapp: "919460193000",
-    map: "https://www.google.com/maps/search/?api=1&query=Shopping+Center+Near+Jain+Mandir+Kota",
+    map: "https://www.google.com/maps/search/?api=1&query=349+Shopping+Center+Near+Jain+Mandir+Kota+Rajasthan",
   },
   bank: {
     beneficiary: "Magnifying ECOM",
@@ -36,7 +35,7 @@ export const SITE = {
 };
 
 export const DESKS = [
-  { name: "Sales — Jaipur", num: "70738 88300" },
+  { name: "Sales — Kota", num: "70738 88300" },
   { name: "Billing counter", num: "83028 85197" },
   { name: "Sales — rest of Rajasthan", num: "94601 93000" },
   { name: "Sales — rest of India", num: "78499 09082" },

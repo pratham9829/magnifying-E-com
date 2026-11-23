@@ -28,7 +28,7 @@ export default async function Quotation({ searchParams }) {
             <div className="panel">
               <h3>How the desk works</h3>
               <ul className="ticks" style={{ margin: 0 }}>
-                <li>Live stock checked across Jaipur and Kota</li>
+                <li>Live stock checked at our Kota counter</li>
                 <li>Quantity pricing applied to every line</li>
                 <li>Alternatives suggested for anything out of stock</li>
                 <li>GST quotation valid for 48 hours</li>

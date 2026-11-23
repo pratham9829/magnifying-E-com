@@ -97,7 +97,7 @@ export default async function ProductPage({ params }) {
 
               <div className="info-strip">
                 <div><Icon name="shield" size={18} /><span><b>Warranty</b>{p.warranty || "Brand warranty"}</span></div>
-                <div><Icon name="truck" size={18} /><span><b>Delivery</b>Same day Jaipur · pan-India courier</span></div>
+                <div><Icon name="truck" size={18} /><span><b>Delivery</b>Same day Kota · pan-India courier</span></div>
                 <div><Icon name="receipt" size={18} /><span><b>GST invoice</b>Claim full input credit</span></div>
               </div>
             </div>
@@ -166,8 +166,8 @@ export default async function ProductPage({ params }) {
             <div className="panel">
               <h2 style={{ fontSize: 20 }}>Shipping &amp; delivery</h2>
               <ul className="ticks" style={{ marginTop: 0 }}>
-                <li>Counter pickup at 22 Godown, Jaipur — ready in about 2 hours (free)</li>
-                <li>Same-day Jaipur delivery for orders confirmed before {SITE.dispatchCutoff} (free)</li>
+                <li>Counter pickup at our Kota counter — ready in about 2 hours (free)</li>
+                <li>Same-day Kota delivery for orders confirmed before {SITE.dispatchCutoff} (free)</li>
                 <li>Pan-India courier ₹{SITE.courierFee} per order · Rajasthan next day · metros 2–3 days</li>
                 <li>Transit insurance up to invoice value</li>
               </ul>

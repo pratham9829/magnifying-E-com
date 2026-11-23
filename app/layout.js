@@ -14,9 +14,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Magnifying ECOM — IT Hardware & Technology Partner, Jaipur", template: "%s | Magnifying ECOM" },
+  title: { default: "Magnifying ECOM — IT Hardware & Technology Partner, Kota", template: "%s | Magnifying ECOM" },
   description:
-    "Authorized IT hardware distributor in Jaipur since 2008. Laptops, printers, CCTV, networking, storage and components for businesses, dealers and individual buyers — GST invoice and same-day dispatch.",
+    "Authorized IT hardware distributor in Kota, Rajasthan since 2008. Laptops, printers, CCTV, networking, storage and components for businesses, dealers and individual buyers — GST invoice and same-day dispatch.",
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: SITE.name, locale: "en_IN", url: "/" },
   twitter: { card: "summary_large_image" },

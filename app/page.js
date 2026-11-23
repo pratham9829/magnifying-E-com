@@ -23,7 +23,7 @@ const QUICK = [
 
 const WHY = [
   ["shield", "100% authorized stock", "Every unit sourced from the brand or its national distributor, serial-verified, with a GST invoice."],
-  ["truck", "Same-day dispatch", "Orders confirmed before 4 PM leave our Jaipur warehouse the same evening. Pan-India courier."],
+  ["truck", "Same-day dispatch", "Orders confirmed before 4 PM leave our Kota counter the same evening. Pan-India courier."],
   ["building", "Built for businesses", "Dealer pricing, GST input credit, bulk quotations and credit terms for registered dealers."],
   ["wrench", "In-house RMA desk", "Dead-on-arrival units replaced from our counter within 7 days — no service-centre queue."],
 ];
@@ -64,7 +64,7 @@ export default async function Home() {
   return (
     <>
       {/* HERO — best deals carousel */}
-      <h1 className="sr-only">Magnifying ECOM — your complete IT hardware &amp; technology partner in Jaipur</h1>
+      <h1 className="sr-only">Magnifying ECOM — your complete IT hardware &amp; technology partner in Kota</h1>
       <HeroDeals slides={heroSlides.map(toCard)} quick={QUICK} />
 
       {/* TRUST */}
@@ -245,11 +245,11 @@ export default async function Home() {
           <div className="panel" style={{ background: "var(--ink)", color: "#cbd5e1", border: 0 }}>
             <span className="eyebrow" style={{ color: "#67e8f9" }}>Visit the counter</span>
             <h3 style={{ color: "#fff", fontSize: 22 }}>Walk in, pick up in 2 hours</h3>
-            <p>{SITE.jaipur.address}</p>
+            <p>{SITE.kota.address}</p>
             <p style={{ fontSize: 13.5 }}>{SITE.hours} · Same-day dispatch cut-off {SITE.dispatchCutoff}</p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <a className="btn btn-primary" href={`tel:${SITE.counterPhone.tel}`}><Icon name="telephone" size={16} /> Call counter</a>
-              <a className="btn btn-ghost-light" href={SITE.jaipur.map} target="_blank" rel="noopener"><Icon name="pin" size={16} /> Directions</a>
+              <a className="btn btn-ghost-light" href={SITE.kota.map} target="_blank" rel="noopener"><Icon name="pin" size={16} /> Directions</a>
             </div>
           </div>
           <div>

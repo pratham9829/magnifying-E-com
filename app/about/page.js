@@ -4,14 +4,14 @@ import { BANNERS, IMG } from "@/data/site";
 import JsonLd from "@/components/JsonLd";
 import { webPageSchema } from "@/lib/schema";
 
-export const metadata = { title: "About us", description: "Magnifying Solutions — authorized IT hardware distributor in Jaipur since 2008, with counters in Jaipur and Kota.", alternates: { canonical: "/about" } };
+export const metadata = { title: "About us", description: "Magnifying Solutions — authorized IT hardware distributor based in Kota, Rajasthan since 2008.", alternates: { canonical: "/about" } };
 
 const TIMELINE = [
-  ["2008", "Opened as a single hardware counter in Jaipur."],
+  ["2008", "Opened as a single hardware counter in Kota."],
   ["2013", "Added laptop spares and printer consumables; first pan-Rajasthan dealer network."],
-  ["2017", "Moved to the 22 Godown warehouse — same-day dispatch became standard."],
+  ["2017", "Same-day dispatch from Kota became standard."],
   ["2021", "CCTV, biometrics and networking divisions added with site survey and BOQ support."],
-  ["2024", "Second counter in Kota and an online catalogue with live stock for registered dealers."],
+  ["2024", "Online catalogue with live stock for registered dealers."],
 ];
 
 const COMMITMENTS = [
@@ -24,14 +24,14 @@ const COMMITMENTS = [
 export default function About() {
   return (
     <>
-      <JsonLd data={webPageSchema("AboutPage", "About Magnifying Solutions", "/about", "Authorized IT hardware distributor in Jaipur since 2008.")} />
+      <JsonLd data={webPageSchema("AboutPage", "About Magnifying Solutions", "/about", "Authorized IT hardware distributor based in Kota, Rajasthan since 2008.")} />
       <section className="hero">
         <div className="wrap">
           <div>
             <span className="eyebrow" style={{ color: "#67e8f9" }}>About Magnifying Solutions · Since 2008</span>
             <h1>Eighteen years behind the same <em>counter</em>.</h1>
             <p className="lead">
-              Magnifying ECOM started as a single-shop hardware supplier in Jaipur and grew into a distribution desk that
+              Magnifying ECOM started as a single-shop hardware supplier in Kota and grew into a distribution desk that
               resellers, system integrators and IT departments across Rajasthan order from every day.
             </p>
             <div className="hero-cta">
@@ -40,7 +40,7 @@ export default function About() {
             </div>
           </div>
           <div style={{ borderRadius: 16, overflow: "hidden", boxShadow: "0 20px 50px rgba(0,0,0,.3)", background: "#0e2a50" }}>
-            <img src={IMG(BANNERS[1], 1200)} alt="Magnifying Solutions warehouse, 22 Godown Jaipur" style={{ width: "100%", height: "auto" }} />
+            <img src={IMG(BANNERS[1], 1200)} alt="Magnifying Solutions, Kota" style={{ width: "100%", height: "auto" }} />
           </div>
         </div>
       </section>
@@ -50,7 +50,7 @@ export default function About() {
           <div className="trust"><div><b>2008</b><span>Trading since</span></div></div>
           <div className="trust"><div><b>10,000+</b><span>Customers served</span></div></div>
           <div className="trust"><div><b>150+</b><span>Brands distributed</span></div></div>
-          <div className="trust"><div><b>2 counters</b><span>Jaipur &amp; Kota</span></div></div>
+          <div className="trust"><div><b>Kota</b><span>Rajasthan · head office</span></div></div>
         </div>
       </section>
 
@@ -106,12 +106,12 @@ export default function About() {
           </div>
           <div>
             <span className="eyebrow">Coverage</span>
-            <h2>Jaipur, Kota and every district beyond</h2>
+            <h2>Kota, Rajasthan and every district beyond</h2>
             <p className="muted">
-              Counter and warehouse in Jaipur, second counter in Kota, courier partners covering every district of
+              Head office and counter in Kota, with courier partners covering every district of
               Rajasthan and all metros.
             </p>
-            <Link href="/contact" className="link-arrow">SEE BOTH COUNTERS →</Link>
+            <Link href="/contact" className="link-arrow">VISIT OUR COUNTER →</Link>
           </div>
         </div>
       </section>

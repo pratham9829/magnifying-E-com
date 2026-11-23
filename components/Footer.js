@@ -24,7 +24,7 @@ export default function Footer({ categories = [] }) {
             inventory, same-day dispatch and in-house RMA support.
           </p>
           <ul className="footer-contact" style={{ marginTop: 14 }}>
-            <li><Icon name="pin" size={16} /> {SITE.jaipur.address}</li>
+            <li><Icon name="pin" size={16} /> {SITE.kota.address}</li>
             <li><Icon name="telephone" size={16} /> <a href={`tel:${SITE.counterPhone.tel}`}>{SITE.counterPhone.label}</a></li>
             <li><Icon name="mail" size={16} /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
             <li><Icon name="whatsapp" size={16} /> <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">WhatsApp support</a></li>

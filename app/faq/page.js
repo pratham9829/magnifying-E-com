@@ -17,8 +17,8 @@ const FAQ = [
     ["Do you offer credit?", "Credit terms are available for registered dealers. Ask the billing desk (83028 85197)."],
   ]],
   ["Delivery", [
-    ["What is the same-day dispatch cut-off?", "Orders confirmed before 4 PM leave the warehouse the same evening. Jaipur deliveries reach you by 9 PM."],
-    ["How much is shipping?", "Counter pickup and Jaipur same-day delivery are free. Pan-India courier is ₹340 per order; bulk consignments are quoted separately."],
+    ["What is the same-day dispatch cut-off?", "Orders confirmed before 4 PM leave the warehouse the same evening. Kota deliveries reach you by 9 PM."],
+    ["How much is shipping?", "Counter pickup and Kota same-day delivery are free. Pan-India courier is ₹340 per order; bulk consignments are quoted separately."],
     ["How do I track my order?", "The dispatch desk WhatsApps the docket number. You can also use the Track order page."],
   ]],
   ["Warranty & RMA", [

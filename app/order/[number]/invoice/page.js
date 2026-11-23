@@ -37,7 +37,7 @@ export default async function InvoicePage({ params }) {
           <div style={{ display: "flex", justifyContent: "space-between", gap: 20, borderBottom: "2px solid #101b35", paddingBottom: 14 }}>
             <div>
               <h2 style={{ margin: 0, fontSize: 22 }}>{SITE.company}</h2>
-              <div style={{ fontSize: 13, lineHeight: 1.5 }}>Trading as {SITE.name}<br />{SITE.jaipur.address}<br />{SITE.counterPhone.label} · {SITE.email}{companyGstin && <><br /><b>GSTIN: {companyGstin}</b></>}</div>
+              <div style={{ fontSize: 13, lineHeight: 1.5 }}>Trading as {SITE.name}<br />{SITE.kota.address}<br />{SITE.counterPhone.label} · {SITE.email}{companyGstin && <><br /><b>GSTIN: {companyGstin}</b></>}</div>
             </div>
             <div style={{ textAlign: "right" }}>
               <h1 style={{ fontSize: 22, margin: 0 }}>{isTax ? "TAX INVOICE" : "PROFORMA INVOICE"}</h1>

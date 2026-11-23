@@ -26,7 +26,7 @@ export default function Page() {
         { h: "Warranty", p: [
           "Products carry the manufacturer's warranty. Our liability is limited to repair, replacement or refund of the product's invoice value.",
         ] },
-        { h: "Governing law", p: ["These terms are governed by the laws of India. Courts in Jaipur, Rajasthan have exclusive jurisdiction."] },
+        { h: "Governing law", p: ["These terms are governed by the laws of India. Courts in Kota, Rajasthan have exclusive jurisdiction."] },
       ]}
     />
   );

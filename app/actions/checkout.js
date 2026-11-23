@@ -31,7 +31,7 @@ const checkoutSchema = z.object({
   gstin: z.string().trim().toUpperCase().regex(/^(\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z])?$/, "Enter a valid GSTIN or leave blank").optional().default(""),
   billing: address,
   shipping: address,
-  deliveryMethod: z.enum(["pickup", "jaipur", "courier"]),
+  deliveryMethod: z.enum(["pickup", "local", "courier"]),
   paymentMethod: z.enum(["RAZORPAY", "BANK_TRANSFER", "COD"]),
   items: z.array(z.object({ slug: z.string(), qty: z.number().int().min(1).max(999) })).min(1, "Your cart is empty"),
   notes: z.string().trim().max(500).optional().default(""),

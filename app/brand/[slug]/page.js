@@ -9,7 +9,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const b = (await getBrands()).find((x) => x.slug === slug);
   return b
-    ? { title: `${b.name} products — authorized dealer`, description: `Buy genuine ${b.name} products with GST invoice and same-day dispatch from Jaipur.`, alternates: { canonical: `/brand/${slug}` } }
+    ? { title: `${b.name} products — authorized dealer`, description: `Buy genuine ${b.name} products with GST invoice and same-day dispatch from Kota.`, alternates: { canonical: `/brand/${slug}` } }
     : { title: "Brand not found" };
 }
 

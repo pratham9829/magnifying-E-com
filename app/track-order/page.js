@@ -51,7 +51,7 @@ export default async function TrackOrder({ searchParams }) {
             <h3>Delivery timelines</h3>
             <table className="specs"><tbody>
               <tr><th>Counter pickup</th><td>Ready in about 2 hours</td></tr>
-              <tr><th>Jaipur</th><td>Same day if confirmed before 4 PM</td></tr>
+              <tr><th>Kota</th><td>Same day if confirmed before 4 PM</td></tr>
               <tr><th>Rajasthan</th><td>Next working day</td></tr>
               <tr><th>Metros</th><td>2–3 working days</td></tr>
               <tr><th>Rest of India</th><td>3–6 working days</td></tr>

@@ -10,8 +10,8 @@ export default function Page() {
       updated="25 September 2026"
       sections={[
         { h: "Delivery options", ul: [
-          "Counter pickup — free. Ready in about 2 hours at 22 Godown, Sudarshanpura. Bring your order number and photo ID or your firm's letterhead.",
-          "Same-day Jaipur delivery — free. Orders confirmed before 4 PM are delivered by 9 PM the same day.",
+          "Counter pickup — free. Ready in about 2 hours at our Kota counter (349, Shopping Center, Near Jain Mandir). Bring your order number and photo ID or your firm's letterhead.",
+          "Same-day Kota delivery — free. Orders confirmed before 4 PM are delivered by 9 PM the same day.",
           "Pan-India courier — ₹340 per order. Heavier or bulk consignments are quoted by the dispatch desk. Rajasthan: next working day. Metros: 2–3 working days. Other locations: 3–6 working days.",
         ] },
         { h: "Dispatch cut-off: 4 PM", p: [

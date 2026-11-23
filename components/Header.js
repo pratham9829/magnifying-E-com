@@ -43,7 +43,7 @@ export default function Header({ viewer, categories }) {
     <>
       <div className="topstrip">
         <div className="wrap">
-          <span><i className="dot" /> Same-day dispatch from Jaipur · GST invoice on every order</span>
+          <span><i className="dot" /> Same-day dispatch from Kota · GST invoice on every order</span>
           <span className="hide-sm" style={{ gap: 18 }}>
             <a href={`tel:${SITE.callSales.tel}`} className="hide-sm"><Icon name="telephone" size={13} /> Sales {SITE.callSales.label}</a>
             <Link href="/track-order" className="hide-sm"><Icon name="truck" size={13} /> Track order</Link>
