@@ -179,7 +179,7 @@ export default async function ProductPage({ params }) {
               <div className="kv">
                 <div><span>DOA window</span><b>7 days</b></div>
                 <div><span>RMA turnaround</span><b>3–5 working days</b></div>
-                <div><span>RMA desk</span><b>93588 61191</b></div>
+                <div><span>Service desk</span><b>73740 06422</b></div>
               </div>
               <Link href="/rma" className="link-arrow">Raise an RMA <Icon name="arrow" size={14} /></Link>
             </div>

@@ -21,7 +21,7 @@ export default function Page() {
           "Approved returns may carry a restocking charge, communicated before you send the item back.",
         ] },
         { h: "Wrong or short shipment", p: [
-          "Report it to the dispatch desk (83028 85194) within 48 hours of delivery with photos or the unboxing video. We correct it at our cost.",
+          "Report it to our logistics desk (73740 06439) within 48 hours of delivery with photos or the unboxing video. We correct it at our cost.",
         ] },
         { h: "Refunds", p: [
           "Approved refunds are issued to the original payment method or as a credit note against your dealer ledger within 7 working days of the returned item passing inspection. A GST credit note is issued for every refund.",

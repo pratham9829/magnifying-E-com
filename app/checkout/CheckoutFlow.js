@@ -216,7 +216,7 @@ export default function CheckoutFlow({ user, addresses, config }) {
                 <input type="radio" name="pm" checked={payment === "BANK_TRANSFER"} onChange={() => setPayment("BANK_TRANSFER")} />
                 <span style={{ flex: 1 }}>
                   <b><Icon name="bank" size={16} /> Bank transfer (NEFT / RTGS / IMPS)</b><br />
-                  <small className="muted">Pay to {config.bank.beneficiary} · A/C {config.bank.account} · IFSC {config.bank.ifsc}. Dispatch after payment is received.</small>
+                  <small className="muted">{config.bank.account ? <>Pay to {config.bank.beneficiary} · A/C {config.bank.account} · IFSC {config.bank.ifsc}.</> : <>Our accounts desk shares the bank details with your order confirmation.</>} Dispatch after payment is received.</small>
                 </span>
               </label>
               {config.cod && (

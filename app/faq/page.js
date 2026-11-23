@@ -14,7 +14,7 @@ const FAQ = [
   ]],
   ["Payment", [
     ["Which payment methods do you accept?", "NEFT / RTGS / UPI to our HDFC account, cheque (dispatched after realisation) and dealer credit for approved accounts."],
-    ["Do you offer credit?", "Credit terms are available for registered dealers. Ask the billing desk (83028 85197)."],
+    ["Do you offer credit?", "Credit terms are available for registered dealers. Ask our accounts desk (73740 06421)."],
   ]],
   ["Delivery", [
     ["What is the same-day dispatch cut-off?", "Orders confirmed before 4 PM leave the warehouse the same evening. Kota deliveries reach you by 9 PM."],
@@ -23,7 +23,7 @@ const FAQ = [
   ]],
   ["Warranty & RMA", [
     ["What if a product is dead on arrival?", "DOA units are replaced from our counter within 7 days of invoice — no waiting on the brand service centre."],
-    ["How long do warranty claims take?", "Typically 3–5 working days through our in-house RMA desk (93588 61191)."],
+    ["How long do warranty claims take?", "Typically 3–5 working days through our in-house hardware service desk (73740 06422)."],
   ]],
 ];
 

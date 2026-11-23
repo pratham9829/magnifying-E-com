@@ -56,7 +56,7 @@ export default async function TrackOrder({ searchParams }) {
               <tr><th>Metros</th><td>2–3 working days</td></tr>
               <tr><th>Rest of India</th><td>3–6 working days</td></tr>
             </tbody></table>
-            <p className="muted" style={{ marginTop: 16, fontSize: 14 }}>Report transit damage or short shipment to the dispatch desk (83028 85194) within 48 hours of delivery.</p>
+            <p className="muted" style={{ marginTop: 16, fontSize: 14 }}>Report transit damage or short shipment to our logistics desk (73740 06439) within 48 hours of delivery.</p>
           </div>
         </div>
       </section>

@@ -4,25 +4,25 @@ import Icon from "@/components/Icon";
 import { getCurrentUser } from "@/lib/auth";
 import JsonLd from "@/components/JsonLd";
 import { webPageSchema } from "@/lib/schema";
-import { SITE, DESKS, waLink } from "@/data/site";
+import { SITE, DESKS, deskHref } from "@/data/site";
 
-export const metadata = { title: "Contact us", description: "Contact Magnifying Solutions — Kota head office & counter, WhatsApp desks and email.", alternates: { canonical: "/contact" } };
+export const metadata = { title: "Contact us", description: "Contact Magnifying Solutions — Kota head office & counter, department phone lines and email.", alternates: { canonical: "/contact" } };
 
 export default async function Contact() {
   const user = await getCurrentUser();
   return (
     <>
-      <JsonLd data={webPageSchema("ContactPage", "Contact Magnifying Solutions", "/contact", "Kota head office & counter, WhatsApp desks and email.")} />
+      <JsonLd data={webPageSchema("ContactPage", "Contact Magnifying Solutions", "/contact", "Kota head office & counter, department phone lines and email.")} />
       <PageHead crumbs={[{ label: "Contact" }]} eyebrow="Contact & counters" title="Reach the desk that handles your job">
-        Message a department on WhatsApp, visit a counter, or send an enquiry below. Counter hours: {SITE.hours}.
+        Call a department, message us on WhatsApp, visit our Kota counter, or send an enquiry below. Counter hours: {SITE.hours}.
       </PageHead>
       <section className="section">
         <div className="wrap">
           <div className="desks" style={{ marginBottom: 32 }}>
             {DESKS.map((d) => (
-              <a key={d.name} className="desk" href={waLink(d.num)} target="_blank" rel="noopener">
+              <a key={d.num} className="desk" href={deskHref(d)} {...(d.wa ? { target: "_blank", rel: "noopener" } : {})}>
                 <small>{d.name}</small>
-                <b style={{ display: "flex", alignItems: "center", gap: 6 }}><Icon name="whatsapp" size={14} style={{ color: "#128c4b" }} />{d.num}</b>
+                <b style={{ display: "flex", alignItems: "center", gap: 6 }}><Icon name={d.wa ? "whatsapp" : "telephone"} size={14} style={{ color: d.wa ? "#128c4b" : "var(--brand)" }} />{d.num}</b>
               </a>
             ))}
           </div>
@@ -45,7 +45,19 @@ export default async function Contact() {
               </div>
               <div className="panel">
                 <h3>Email</h3>
-                <a href={`mailto:${SITE.email}`} style={{ color: "var(--brand)", fontWeight: 700 }}>{SITE.email}</a>
+                <dl className="contact-list">
+                  {[["Enquiries", SITE.email], ["Sales", SITE.salesEmail], ["Service & support", SITE.serviceEmail], ["Accounts", SITE.accountsEmail]].map(([k, e]) => (
+                    <div key={e}><dt>{k}</dt><dd><a href={`mailto:${e}`}>{e}</a></dd></div>
+                  ))}
+                </dl>
+              </div>
+              <div className="panel">
+                <h3>Company details</h3>
+                <dl className="contact-list">
+                  <div><dt>Company</dt><dd>{SITE.legalName}</dd></div>
+                  <div><dt>GSTIN</dt><dd className="mono">{SITE.gstin}</dd></div>
+                  <div><dt>CIN</dt><dd className="mono">{SITE.cin}</dd></div>
+                </dl>
               </div>
             </aside>
           </div>

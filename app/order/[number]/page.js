@@ -7,7 +7,7 @@ import { getAccessibleOrder } from "@/lib/order-access";
 import { parseJSON } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { rupee, label, DELIVERY_METHODS, ORDER_STATUSES } from "@/lib/pricing";
-import { SITE } from "@/data/site";
+import { SITE, bankReady } from "@/data/site";
 import { ReorderButton, PayNowButton, CancelForm } from "./OrderActions";
 
 export const metadata = { title: "Order details", robots: { index: false } };
@@ -57,8 +57,8 @@ export default async function OrderPage({ params, searchParams }) {
         {order.paymentStatus === "AWAITING_TRANSFER" && order.status !== "CANCELLED" && (
           <div className="panel" style={{ marginBottom: 20 }}>
             <h3 style={{ fontSize: 17 }}>Complete your bank transfer</h3>
-            <p className="muted" style={{ marginTop: 0 }}>Transfer <b style={{ color: "var(--ink)" }}>{rupee(order.total)}</b> with reference <b className="mono" style={{ color: "var(--ink)" }}>{order.number}</b>, then WhatsApp the UTR to the billing desk (83028 85197). We dispatch once the payment reflects.</p>
-            <div className="kv"><div><span>Beneficiary</span><b>{SITE.bank.beneficiary}</b></div><div><span>Account no.</span><b className="mono">{SITE.bank.account}</b></div><div><span>IFSC</span><b className="mono">{SITE.bank.ifsc}</b></div></div>
+            <p className="muted" style={{ marginTop: 0 }}>Transfer <b style={{ color: "var(--ink)" }}>{rupee(order.total)}</b> with reference <b className="mono" style={{ color: "var(--ink)" }}>{order.number}</b>, then share the UTR with our accounts desk ({SITE.accountsPhone.label} · {SITE.accountsEmail}). We dispatch once the payment reflects.</p>
+            {bankReady() ? <div className="kv"><div><span>Beneficiary</span><b>{SITE.bank.beneficiary}</b></div><div><span>Account no.</span><b className="mono">{SITE.bank.account}</b></div><div><span>IFSC</span><b className="mono">{SITE.bank.ifsc}</b></div></div> : <p style={{ margin: 0 }}>Call accounts on <a href={`tel:${SITE.accountsPhone.tel}`} style={{ color: "var(--brand)", fontWeight: 700 }}>{SITE.accountsPhone.label}</a> or email <a href={`mailto:${SITE.accountsEmail}`} style={{ color: "var(--brand)", fontWeight: 700 }}>{SITE.accountsEmail}</a> for our bank account details.</p>}
           </div>
         )}
 
@@ -119,7 +119,7 @@ export default async function OrderPage({ params, searchParams }) {
             <div className="panel" style={{ fontSize: 14 }}>
               <b>Need help with this order?</b>
               <p className="muted" style={{ margin: "6px 0 10px" }}>Quote your order number to the dispatch desk.</p>
-              <a className="btn btn-wa btn-sm" href={`https://wa.me/918302885194?text=${encodeURIComponent(`Order ${order.number}`)}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={15} /> Dispatch desk</a>
+              <a className="btn btn-outline btn-sm" href="tel:+917374006439"><Icon name="telephone" size={15} /> Logistics desk</a>
             </div>
           </aside>
         </div>

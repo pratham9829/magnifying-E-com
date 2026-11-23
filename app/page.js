@@ -8,7 +8,7 @@ import RecentlyViewed from "@/components/RecentlyViewed";
 import { getAllProducts, getCategories, getBrands, toCard } from "@/lib/products";
 import { prisma } from "@/lib/db";
 import { hasPrice, rupee } from "@/lib/pricing";
-import { SITE, DESKS, waLink } from "@/data/site";
+import { SITE, DESKS, waLink, deskHref } from "@/data/site";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -253,10 +253,10 @@ export default async function Home() {
             </div>
           </div>
           <div>
-            <div className="sec-head" style={{ marginBottom: 14 }}><div><span className="eyebrow">Department desks · WhatsApp</span><h3 style={{ margin: 0, fontSize: 22 }}>Message the desk that handles your job</h3></div></div>
+            <div className="sec-head" style={{ marginBottom: 14 }}><div><span className="eyebrow">Department desks</span><h3 style={{ margin: 0, fontSize: 22 }}>Call the desk that handles your job</h3></div></div>
             <div className="desks">
               {DESKS.map((d) => (
-                <a key={d.name} className="desk" href={waLink(d.num)} target="_blank" rel="noopener"><small>{d.name}</small><b>{d.num}</b></a>
+                <a key={d.num} className="desk" href={deskHref(d)}><small>{d.name}</small><b>{d.num}</b></a>
               ))}
             </div>
           </div>

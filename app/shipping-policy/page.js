@@ -25,7 +25,7 @@ export default function Page() {
           "Check the outer box before signing.",
           "If the box is torn, wet or re-taped, write “received damaged” on the courier slip.",
           "Record an unboxing video for high-value items.",
-          "Report transit damage or short shipment to the dispatch desk (83028 85194) within 48 hours.",
+          "Report transit damage or short shipment to our logistics desk (73740 06439) within 48 hours.",
         ] },
         { h: "Transit insurance", p: [
           "Courier consignments are insured up to the invoice value. We handle the claim with the courier — you are not left chasing it.",

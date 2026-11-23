@@ -4,14 +4,12 @@ import { BANNERS, IMG } from "@/data/site";
 import JsonLd from "@/components/JsonLd";
 import { webPageSchema } from "@/lib/schema";
 
-export const metadata = { title: "About us", description: "Magnifying Solutions — authorized IT hardware distributor based in Kota, Rajasthan since 2008.", alternates: { canonical: "/about" } };
+export const metadata = { title: "About us", description: "Magnifying Solutions — authorized IT hardware distributor based in Kota, Rajasthan since 2013.", alternates: { canonical: "/about" } };
 
 const TIMELINE = [
-  ["2008", "Opened as a single hardware counter in Kota."],
-  ["2013", "Added laptop spares and printer consumables; first pan-Rajasthan dealer network."],
-  ["2017", "Same-day dispatch from Kota became standard."],
-  ["2021", "CCTV, biometrics and networking divisions added with site survey and BOQ support."],
-  ["2024", "Online catalogue with live stock for registered dealers."],
+  ["2013", "Magnifying Solutions Private Limited founded in Kota, Rajasthan."],
+  ["Growth", "CCTV, networking, IT infrastructure and managed services added alongside hardware distribution."],
+  ["Today", "250+ channel partners and an online catalogue with live stock for registered dealers."],
 ];
 
 const COMMITMENTS = [
@@ -24,12 +22,12 @@ const COMMITMENTS = [
 export default function About() {
   return (
     <>
-      <JsonLd data={webPageSchema("AboutPage", "About Magnifying Solutions", "/about", "Authorized IT hardware distributor based in Kota, Rajasthan since 2008.")} />
+      <JsonLd data={webPageSchema("AboutPage", "About Magnifying Solutions", "/about", "Authorized IT hardware distributor based in Kota, Rajasthan since 2013.")} />
       <section className="hero">
         <div className="wrap">
           <div>
-            <span className="eyebrow" style={{ color: "#67e8f9" }}>About Magnifying Solutions · Since 2008</span>
-            <h1>Eighteen years behind the same <em>counter</em>.</h1>
+            <span className="eyebrow" style={{ color: "#67e8f9" }}>About Magnifying Solutions · Since 2013</span>
+            <h1>More than a decade behind the same <em>counter</em>.</h1>
             <p className="lead">
               Magnifying ECOM started as a single-shop hardware supplier in Kota and grew into a distribution desk that
               resellers, system integrators and IT departments across Rajasthan order from every day.
@@ -47,8 +45,8 @@ export default function About() {
 
       <section className="trustbar">
         <div className="wrap">
-          <div className="trust"><div><b>2008</b><span>Trading since</span></div></div>
-          <div className="trust"><div><b>10,000+</b><span>Customers served</span></div></div>
+          <div className="trust"><div><b>2013</b><span>Serving clients since</span></div></div>
+          <div className="trust"><div><b>250+</b><span>Channel partners</span></div></div>
           <div className="trust"><div><b>150+</b><span>Brands distributed</span></div></div>
           <div className="trust"><div><b>Kota</b><span>Rajasthan · head office</span></div></div>
         </div>

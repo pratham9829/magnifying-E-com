@@ -8,7 +8,7 @@ import { Field, FormError, Submit } from "./Form";
 import { submitEnquiry } from "@/app/actions/public";
 import { waLink } from "@/data/site";
 
-export default function EnquiryForm({ type = "CONTACT", topics, desk = "7073888300", defaults = {}, showOrderRef, submitLabel = "Send enquiry" }) {
+export default function EnquiryForm({ type = "CONTACT", topics, desk = "9252252525", defaults = {}, showOrderRef, submitLabel = "Send enquiry" }) {
   const [state, action, pending] = useActionState(submitEnquiry, null);
 
   if (state?.ok) {

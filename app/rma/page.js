@@ -28,7 +28,7 @@ export default async function RMA() {
           <div className="side-col">
             <div className="panel">
               <h2 style={{ fontSize: 22 }}>Raise an RMA</h2>
-              <EnquiryForm type="RMA" desk="9358861191" showOrderRef submitLabel="Raise RMA"
+              <EnquiryForm type="RMA" desk="9252252525" showOrderRef submitLabel="Raise RMA"
                 defaults={user ? { name: user.name, phone: user.phone, email: user.email, businessName: user.businessName } : {}}
                 topics={["Dead on arrival (within 7 days)", "Warranty fault", "Physical / transit damage", "Wrong item received"]} />
             </div>
@@ -37,7 +37,7 @@ export default async function RMA() {
               <table className="specs"><tbody>
                 <tr><th>DOA window</th><td>7 days from invoice</td></tr>
                 <tr><th>Turnaround</th><td>3–5 working days</td></tr>
-                <tr><th>RMA desk</th><td>93588 61191</td></tr>
+                <tr><th>Hardware service</th><td>73740 06422 · service@magnifyinggroup.com</td></tr>
                 <tr><th>Not covered</th><td>Burn marks, physical damage, tampered serials, liquid damage</td></tr>
               </tbody></table>
               <p className="muted" style={{ fontSize: 13, marginTop: 12 }}>In the message, include the product serial number and a short description of the fault.</p>

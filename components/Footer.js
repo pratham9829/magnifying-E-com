@@ -2,7 +2,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 import { Logo } from "./Header";
 import NewsletterForm from "./NewsletterForm";
-import { SITE } from "@/data/site";
+import { SITE, bankReady } from "@/data/site";
 
 export default function Footer({ categories = [] }) {
   return (
@@ -30,7 +30,10 @@ export default function Footer({ categories = [] }) {
             <li><Icon name="whatsapp" size={16} /> <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">WhatsApp support</a></li>
             <li><Icon name="clock" size={16} /> {SITE.hours}</li>
           </ul>
-          <div className="footer-badges"><span>GST registered</span><span>Authorized reseller</span><span>Same-day dispatch</span></div>
+          <div className="footer-badges"><span>GSTIN {SITE.gstin}</span><span>Authorized reseller</span><span>Same-day dispatch</span></div>
+          <div className="footer-social" aria-label="Follow us">
+            {SITE.social.map((s) => <a key={s.name} href={s.url} target="_blank" rel="noopener me">{s.name}</a>)}
+          </div>
         </div>
         <div>
           <h4>Company</h4>
@@ -79,17 +82,21 @@ export default function Footer({ categories = [] }) {
           <ul>
             {categories.map((c) => <li key={c.slug}><Link href={`/category/${c.slug}`}>{c.name}</Link></li>)}
           </ul>
-          <h4 style={{ marginTop: 22 }}>Bank details · NEFT / RTGS</h4>
-          <div className="bank">
-            <div><span>BENEFICIARY</span><b>{SITE.bank.beneficiary}</b></div>
-            <div><span>ACCOUNT NO.</span><b>{SITE.bank.account}</b></div>
-            <div><span>IFSC</span><b>{SITE.bank.ifsc}</b></div>
-            <div><span>BRANCH</span><b>{SITE.bank.branch}</b></div>
-          </div>
+          {bankReady() && (
+            <>
+              <h4 style={{ marginTop: 22 }}>Bank details · NEFT / RTGS</h4>
+              <div className="bank">
+                <div><span>BENEFICIARY</span><b>{SITE.bank.beneficiary}</b></div>
+                <div><span>ACCOUNT NO.</span><b>{SITE.bank.account}</b></div>
+                <div><span>IFSC</span><b>{SITE.bank.ifsc}</b></div>
+                {SITE.bank.branch && <div><span>BRANCH</span><b>{SITE.bank.branch}</b></div>}
+              </div>
+            </>
+          )}
         </div>
       </div>
       <div className="wrap footer-bottom">
-        <span>© 2008–{new Date().getFullYear()} {SITE.company} ({SITE.name}). All rights reserved.</span>
+        <span>© {SITE.since}–{new Date().getFullYear()} {SITE.legalName} ({SITE.name}). CIN {SITE.cin}. All rights reserved.</span>
         <nav>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>

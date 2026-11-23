@@ -3,7 +3,7 @@ import Icon from "@/components/Icon";
 import PageHead from "@/components/PageHead";
 import EnquiryForm from "@/components/EnquiryForm";
 import { getCurrentUser } from "@/lib/auth";
-import { SITE, DESKS, waLink } from "@/data/site";
+import { SITE, DESKS, deskHref } from "@/data/site";
 
 export const metadata = { title: "Support centre", description: "WhatsApp support, support tickets, warranty & RMA, order tracking, shipping and returns help.", alternates: { canonical: "/support" } };
 
@@ -21,7 +21,7 @@ export default async function Support() {
   return (
     <>
       <PageHead crumbs={[{ label: "Support" }]} eyebrow="Support centre" title="How can we help?">
-        Message the right desk on WhatsApp, raise a ticket, or find answers below. Counter hours: {SITE.hours}.
+        Call the right desk, message us on WhatsApp, raise a ticket, or find answers below. Counter hours: {SITE.hours}.
       </PageHead>
       <section className="section-sm">
         <div className="wrap">
@@ -46,7 +46,7 @@ export default async function Support() {
                 <h3>WhatsApp desks</h3>
                 <div style={{ display: "grid", gap: 8 }}>
                   {DESKS.map((d) => (
-                    <a key={d.name} href={waLink(d.num)} target="_blank" rel="noopener" style={{ display: "flex", justifyContent: "space-between", fontSize: 14, padding: "6px 0", borderBottom: "1px dashed var(--line)" }}>
+                    <a key={d.num} href={deskHref(d)} style={{ display: "flex", justifyContent: "space-between", fontSize: 14, padding: "6px 0", borderBottom: "1px dashed var(--line)" }}>
                       <span>{d.name}</span><b style={{ color: "#128c4b" }}>{d.num}</b>
                     </a>
                   ))}

@@ -426,6 +426,15 @@ a.chip:hover { border-color: var(--brand); color: var(--brand); }
 .footer .logo-text span { color: #94a3b8; }
 .footer-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 .footer-badges span { font-size: 12px; border: 1px solid #23365c; border-radius: 6px; padding: 4px 9px; color: #cbd5e1; }
+.contact-list { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.contact-list > div { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); min-width: 0; }
+.contact-list > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.contact-list dt { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.contact-list dd { margin: 0; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.contact-list a { color: var(--brand); }
+.footer-social { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; }
+.footer-social a { font-size: 13px; font-weight: 600; color: #cbd5e1; }
+.footer-social a:hover { color: var(--accent); }
 .footer-contact li { display: flex; gap: 10px; align-items: flex-start; }
 .footer-contact svg { flex-shrink: 0; margin-top: 3px; color: var(--accent); }
 .bank { background: rgba(255, 255, 255, .04); border: 1px solid #23365c; border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; font-size: 13px; }

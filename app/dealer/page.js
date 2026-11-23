@@ -5,7 +5,7 @@ import StatusPill from "@/components/StatusPill";
 import { prisma } from "@/lib/db";
 import { requireUser, isApprovedDealer } from "@/lib/auth";
 import { rupee } from "@/lib/pricing";
-import { DESKS, waLink } from "@/data/site";
+import { DESKS, deskHref } from "@/data/site";
 import BulkOrder from "./BulkOrder";
 
 export const metadata = { title: "Dealer dashboard", robots: { index: false } };
@@ -44,7 +44,7 @@ export default async function DealerDashboard({ searchParams }) {
             <p className="muted">Until approval you can shop at regular prices and request quotations. Dealer prices appear automatically once approved.</p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <Link href="/quotation" className="btn btn-primary">Request a quotation</Link>
-              <a href={waLink("8302885197", `Hi, following up on dealer application for ${user.businessName}`)} className="btn btn-wa" target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> Billing desk</a>
+              <a href={waLink("9252252525", `Hi, following up on dealer application for ${user.businessName}`)} className="btn btn-wa" target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> WhatsApp us</a>
             </div>
           </div>
         )}
@@ -84,7 +84,7 @@ export default async function DealerDashboard({ searchParams }) {
             </div>
             <div className="panel">
               <h2 style={{ fontSize: 20 }}>Business support</h2>
-              <div className="desks">{DESKS.slice(0, 4).map((d) => <a key={d.name} className="desk" href={waLink(d.num)} target="_blank" rel="noopener"><small>{d.name}</small><b>{d.num}</b></a>)}</div>
+              <div className="desks">{DESKS.slice(0, 4).map((d) => <a key={d.num} className="desk" href={deskHref(d)}><small>{d.name}</small><b>{d.num}</b></a>)}</div>
             </div>
           </div>
         </div>

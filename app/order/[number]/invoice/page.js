@@ -4,7 +4,7 @@ import { getAccessibleOrder } from "@/lib/order-access";
 import { parseJSON } from "@/lib/db";
 import { rupee, label } from "@/lib/pricing";
 import { rupeesInWords } from "@/lib/words";
-import { SITE } from "@/data/site";
+import { SITE, bankReady } from "@/data/site";
 import PrintButton from "./PrintButton";
 
 export const metadata = { title: "Invoice", robots: { index: false } };
@@ -15,7 +15,7 @@ export default async function InvoicePage({ params }) {
   if (!order) notFound();
   const bill = parseJSON(order.billing, {});
   const ship = parseJSON(order.shipping, {});
-  const companyGstin = process.env.COMPANY_GSTIN || "";
+  const companyGstin = process.env.COMPANY_GSTIN || SITE.gstin || "";
   const isTax = !!companyGstin && (order.paymentStatus === "PAID" || order.status === "DELIVERED" || order.paymentStatus === "COD");
   const intra = (ship.state || "").toLowerCase() === "rajasthan";
   const taxable = order.subtotal + order.shippingFee;
@@ -36,7 +36,7 @@ export default async function InvoicePage({ params }) {
         <div style={{ border: "1px solid #94a3b8", padding: 24 }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 20, borderBottom: "2px solid #101b35", paddingBottom: 14 }}>
             <div>
-              <h2 style={{ margin: 0, fontSize: 22 }}>{SITE.company}</h2>
+              <h2 style={{ margin: 0, fontSize: 22 }}>{SITE.legalName}</h2>
               <div style={{ fontSize: 13, lineHeight: 1.5 }}>Trading as {SITE.name}<br />{SITE.kota.address}<br />{SITE.counterPhone.label} · {SITE.email}{companyGstin && <><br /><b>GSTIN: {companyGstin}</b></>}</div>
             </div>
             <div style={{ textAlign: "right" }}>
@@ -82,8 +82,8 @@ export default async function InvoicePage({ params }) {
           {order.discount > 0 && <p style={{ fontSize: 12.5, margin: "0 0 10px" }}>Includes promotional discount of {rupee(order.discount)} on listed prices.</p>}
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginTop: 18, fontSize: 12.5 }}>
-            <div><b>Bank details</b><br />{SITE.bank.beneficiary}<br />A/C {SITE.bank.account} · IFSC {SITE.bank.ifsc}<br />{SITE.bank.branch}</div>
-            <div style={{ textAlign: "right" }}>For {SITE.company}<br /><br /><br />Authorised signatory</div>
+            <div><b>Bank details</b><br />{bankReady() ? <>{SITE.bank.beneficiary}<br />A/C {SITE.bank.account} · IFSC {SITE.bank.ifsc}{SITE.bank.branch && <><br />{SITE.bank.branch}</>}</> : <>Contact accounts: {SITE.accountsPhone.label} · {SITE.accountsEmail}</>}</div>
+            <div style={{ textAlign: "right" }}>For {SITE.legalName}<br /><br /><br />Authorised signatory</div>
           </div>
           <p style={{ fontSize: 11.5, color: "#64748b", marginTop: 18, marginBottom: 0 }}>Goods once sold are subject to the returns &amp; warranty policy at {process.env.NEXT_PUBLIC_SITE_URL || ""}/returns-policy. This is a computer-generated document.</p>
         </div>
