@@ -363,18 +363,26 @@ a.chip:hover { border-color: var(--brand); color: var(--brand); }
 /* ============ Product detail ============ */
 .pdp { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
 .pdp-gallery-wrap { position: sticky; top: 150px; display: grid; gap: 12px; }
-.pdp-gallery { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; aspect-ratio: 1; display: grid; place-items: center; position: relative; overflow: hidden; cursor: zoom-in; }
-.pdp-gallery img { width: 100%; height: 100%; object-fit: contain; transition: transform .2s ease-out; }
-.pdp-gallery.zooming img { transform: scale(2.2); transform-origin: var(--o, 50% 50%); }
-@media (hover: none) { .pdp-gallery.zooming img { transform: none; } .zoom-hint { display: none; } }
-.zoom-hint { position: absolute; bottom: 12px; right: 12px; background: rgba(16, 27, 53, .75); color: #fff; font-size: 11.5px; padding: 4px 9px; border-radius: 20px; display: flex; gap: 5px; align-items: center; }
+.pdp-gallery { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; aspect-ratio: 1; display: grid; place-items: center; position: relative; overflow: hidden; }
+.pdp-main { width: 100%; height: 100%; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.pdp-gallery img { width: 100%; height: 100%; object-fit: contain; }
+.gal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, .92); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-sm); transition: background .2s, border-color .2s; z-index: 2; }
+.gal-nav:hover { border-color: var(--brand); color: var(--brand); }
+.gal-nav.prev { left: 12px; }
+.gal-nav.next { right: 12px; }
+.gal-nav.lb { position: fixed; width: 48px; height: 48px; }
+.gal-nav.lb.prev { left: 20px; }
+.gal-nav.lb.next { right: 20px; }
+.gal-count { position: absolute; bottom: 12px; right: 12px; background: rgba(16, 27, 53, .75); color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 20px; }
+.gal-note { position: absolute; top: 12px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--muted); font-weight: 600; pointer-events: none; }
 .thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
 .thumbs button { width: 76px; height: 76px; border: 2px solid var(--line); border-radius: 10px; background: #fff; padding: 6px; cursor: pointer; transition: border-color .2s; }
 .thumbs button.on, .thumbs button:hover { border-color: var(--brand); }
 .thumbs img { width: 100%; height: 100%; object-fit: contain; }
 .lightbox { position: fixed; inset: 0; background: rgba(15, 23, 42, .92); z-index: 120; display: grid; place-items: center; padding: 24px; }
 .lightbox img { max-width: min(1000px, 92vw); max-height: 86vh; object-fit: contain; background: #fff; border-radius: 12px; padding: 20px; }
-.lightbox button { position: absolute; top: 18px; right: 18px; }
+.lightbox .lb-close { position: fixed; top: 18px; right: 18px; }
+@media (max-width: 760px) { .gal-nav { width: 34px; height: 34px; } .gal-nav.lb.prev { left: 8px; } .gal-nav.lb.next { right: 8px; } }
 .pdp-info { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
 .pdp-meta { display: flex; gap: 8px 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
 .pdp-meta b { color: var(--ink); font-weight: 600; }

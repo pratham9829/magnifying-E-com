@@ -79,11 +79,19 @@ async function main() {
       sourceUrl: d.source || null,
       tags,
     };
-    await prisma.product.upsert({
-      where: { slug: p.slug },
-      update: UPDATE ? data : {},
-      create: { slug: p.slug, ...data, createdAt: new Date(base + (p.added ?? -1) * 3600_000) },
-    });
+    const existing = await prisma.product.findUnique({ where: { slug: p.slug }, select: { images: true } });
+    if (!existing) {
+      await prisma.product.create({ data: { slug: p.slug, ...data, createdAt: new Date(base + (p.added ?? -1) * 3600_000) } });
+    } else if (UPDATE) {
+      await prisma.product.update({ where: { slug: p.slug }, data });
+    } else {
+      // Add newly sourced photos, but only if the admin hasn't customised this product's images.
+      const current = JSON.parse(existing.images || "[]");
+      const untouched = current.every((src) => images.includes(src));
+      if (untouched && images.length > current.length) {
+        await prisma.product.update({ where: { slug: p.slug }, data: { images: J(images) } });
+      }
+    }
   }
 
   // Admin user
