@@ -41,15 +41,16 @@ export default async function Home() {
     prisma.testimonial.findMany({ where: { isActive: true }, orderBy: { createdAt: "desc" }, take: 3 }),
   ]);
   const by = (slug) => all.find((p) => p.slug === slug);
-  const heroTiles = ["hp-smart-tank-585-all-in-one-printer-dark-surf-blue", "sandisk-extreme-pro-portable-ssd-1tb", "seagate-skyhawk-4tb-surveillance-hard-disk", "intel-i7-12700k"].map(by).filter(Boolean);
+  // Prefer products with self-hosted official photos for the visual sections.
+  const ownImg = (p) => p.img?.startsWith("/products/") || p.img?.startsWith("/uploads/") || p.img?.startsWith("http");
+  const heroTiles = ["hp-smart-tank-585-all-in-one-printer-dark-surf-blue", "sandisk-extreme-pro-portable-ssd-1tb", "seagate-skyhawk-4tb-surveillance-hard-disk", "hp-laserjet-pro-mfp-m126nw-plus-printer"].map(by).filter(Boolean);
 
-  const featured = [
-    ...all.filter((p) => p.tags.includes("featured")),
-    ...["hp-laserjet-pro-mfp-m126nw-plus-printer", "hp-smart-tank-750-all-in-one-printer", "sandisk-extreme-portable-ssd-1tb", "seagate-one-touch-2tb-portable-external-hdd", "gigabyte-h610m-d3h-wifi-ddr4", "hp-laser-mfp-323sdnw-printer", "deepcool-pn850m-850w"].map(by).filter(Boolean),
-  ].slice(0, 8);
+  const featuredPicks = ["hp-laserjet-pro-mfp-4104dw-printer", "hp-smart-tank-750-all-in-one-printer", "sandisk-extreme-portable-ssd-1tb", "seagate-one-touch-2tb-portable-external-hdd", "hp-laser-mfp-323sdnw-printer", "sandisk-ultra-microsd-256gb", "seagate-skyhawk-2tb-surveillance-hard-disk", "hp-smart-tank-580-all-in-one-printer"];
+  const featured = [...all.filter((p) => p.tags.includes("featured") && ownImg(p)), ...featuredPicks.map(by).filter(Boolean)].slice(0, 8);
   const deals = all.filter((p) => p.wasPrice > p.price).slice(0, 4);
-  const best = [...all].sort((a, b) => b.salesCount - a.salesCount || b.views - a.views || b.stock - a.stock).slice(0, 8);
-  const fresh = [...all].sort((a, b) => b.createdAt - a.createdAt).slice(0, 5);
+  const shown = new Set(featured.map((p) => p.slug));
+  const best = [...all].filter((p) => ownImg(p) && !shown.has(p.slug)).sort((a, b) => b.salesCount - a.salesCount || b.views - a.views || b.stock - a.stock).slice(0, 8);
+  const fresh = [...all].filter(ownImg).sort((a, b) => b.createdAt - a.createdAt).slice(0, 5);
   const topBrands = brands.filter((b) => b.count).concat(brands.filter((b) => !b.count)).slice(0, 24);
 
   return (

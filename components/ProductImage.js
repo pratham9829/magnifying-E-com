@@ -1,13 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IMG } from "@/data/site";
 
 const BRAND_LABEL = { SANDISK: "SanDisk", SEAGATE: "Seagate", HP: "HP", INTEL: "Intel" };
 
 export default function ProductImage({ product, w = 640, className, eager }) {
   const [failed, setFailed] = useState(false);
+  const ref = useRef(null);
   const src = IMG(product.img, w);
+
+  // An image that failed before React hydrated never fires onError — check it explicitly.
+  useEffect(() => {
+    const el = ref.current;
+    if (el && el.complete && el.naturalWidth === 0) setFailed(true);
+  }, [src]);
+
   if (!src || failed) {
     return (
       <div className={`img-ph ${className || ""}`} role="img" aria-label={product.name}>
@@ -21,6 +29,6 @@ export default function ProductImage({ product, w = 640, className, eager }) {
     );
   }
   return (
-    <img src={src} alt={product.name} loading={eager ? "eager" : "lazy"} decoding="async" width="600" height="600" className={className} onError={() => setFailed(true)} />
+    <img ref={ref} src={src} alt={product.name} loading={eager ? "eager" : "lazy"} decoding="async" width="600" height="600" className={className} onError={() => setFailed(true)} />
   );
 }
