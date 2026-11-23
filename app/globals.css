@@ -862,7 +862,11 @@ a.chip:hover { border-color: var(--brand); color: var(--brand); }
   .b2b-card h3 { font-size: 18px; }
   .why { padding: 18px; }
   .brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .brand-tile { height: 48px; font-size: 11.5px; border-radius: 8px; }
+  .brand-tile { height: 48px; font-size: 11.5px; border-radius: 8px; padding: 0 6px; overflow: hidden; }
+  .brand-tile .brand-logo { max-width: 86%; max-height: 24px; }
+  .brand-tile-lg { height: 72px; gap: 6px; padding: 6px; }
+  .brand-tile-lg .brand-logo { max-height: 22px; }
+  .brand-tile-lg small { font-size: 10px !important; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .desks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .desk { padding: 10px 12px; }
   .config-l, .config-r { padding: 20px; }
