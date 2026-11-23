@@ -1,6 +1,6 @@
 import Link from "next/link";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import JsonLd from "./JsonLd";
+import { SITE_URL as siteUrl } from "@/lib/schema";
 
 export function Breadcrumbs({ crumbs = [] }) {
   const all = [{ label: "Home", href: "/" }, ...crumbs];
@@ -11,7 +11,7 @@ export function Breadcrumbs({ crumbs = [] }) {
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd data={schema} />
       <nav className="crumbs" aria-label="Breadcrumb">
         {all.map((c, i) => (
           <span key={c.label + i} style={{ display: "contents" }}>

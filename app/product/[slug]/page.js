@@ -9,10 +9,9 @@ import { Breadcrumbs } from "@/components/PageHead";
 import { getProductBySlug, getAllProducts, toCard } from "@/lib/products";
 import { getCurrentUser } from "@/lib/auth";
 import { hasPrice, rupee, savePct } from "@/lib/pricing";
-import { SITE, IMG } from "@/data/site";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-const abs = (src) => (src?.startsWith("http") ? src : siteUrl + (IMG(src) || ""));
+import { SITE } from "@/data/site";
+import JsonLd from "@/components/JsonLd";
+import { productSchema, absImg as abs } from "@/lib/schema";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -41,24 +40,9 @@ export default async function ProductPage({ params }) {
   const brandLabel = p.brand.charAt(0) + p.brand.slice(1).toLowerCase();
   const specGroups = p.specs.filter((g) => g.rows?.length);
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: p.name,
-    sku: p.sku,
-    mpn: p.sku,
-    brand: { "@type": "Brand", name: brandLabel },
-    category: p.categoryName,
-    image: p.images.map(abs),
-    description: p.summary || p.overview,
-    ...(priced && !p.isDealerPrice
-      ? { offers: { "@type": "Offer", url: `${siteUrl}/product/${p.slug}`, priceCurrency: "INR", price: p.price, availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/BackOrder", seller: { "@type": "Organization", name: SITE.name } } }
-      : {}),
-  };
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd data={productSchema(p)} />
       <ViewTracker product={toCard(p)} />
       <section className="section-sm">
         <div className="wrap">

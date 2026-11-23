@@ -2,6 +2,8 @@ import PageHead from "@/components/PageHead";
 import EnquiryForm from "@/components/EnquiryForm";
 import Icon from "@/components/Icon";
 import { getCurrentUser } from "@/lib/auth";
+import JsonLd from "@/components/JsonLd";
+import { webPageSchema } from "@/lib/schema";
 import { SITE, DESKS, waLink } from "@/data/site";
 
 export const metadata = { title: "Contact us", description: "Contact Magnifying Solutions — Jaipur warehouse & counter, Kota counter, WhatsApp desks and email.", alternates: { canonical: "/contact" } };
@@ -10,6 +12,7 @@ export default async function Contact() {
   const user = await getCurrentUser();
   return (
     <>
+      <JsonLd data={webPageSchema("ContactPage", "Contact Magnifying Solutions", "/contact", "Jaipur warehouse & counter, Kota counter, WhatsApp desks and email.")} />
       <PageHead crumbs={[{ label: "Contact" }]} eyebrow="Contact & counters" title="Reach the desk that handles your job">
         Message a department on WhatsApp, visit a counter, or send an enquiry below. Counter hours: {SITE.hours}.
       </PageHead>

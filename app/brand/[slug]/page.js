@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import PageHead from "@/components/PageHead";
 import Listing from "@/components/Listing";
 import { getBrands, getAllProducts, toCard } from "@/lib/products";
+import JsonLd from "@/components/JsonLd";
+import { collectionSchema } from "@/lib/schema";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -18,6 +20,7 @@ export default async function BrandPage({ params }) {
   const products = (await getAllProducts()).filter((p) => p.brandSlug === slug).map(toCard);
   return (
     <>
+      <JsonLd data={collectionSchema({ name: `${brand.name} products`, description: `Genuine ${brand.name} products with GST invoice.`, path: `/brand/${slug}`, products })} />
       <PageHead crumbs={[{ label: "Brands", href: "/brands" }, { label: brand.name }]} eyebrow="Authorized stock" title={`${brand.name} products`}>
         Genuine {brand.name} inventory with GST invoice, serial verification and in-house RMA support.
       </PageHead>

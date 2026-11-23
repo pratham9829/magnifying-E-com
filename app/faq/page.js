@@ -1,7 +1,9 @@
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import JsonLd from "@/components/JsonLd";
+import { faqSchema } from "@/lib/schema";
 
-export const metadata = { title: "Help & FAQ" };
+export const metadata = { title: "Help & FAQ", description: "Answers on pricing, GST invoices, payment, delivery, warranty and RMA at Magnifying ECOM.", alternates: { canonical: "/faq" } };
 
 const FAQ = [
   ["Ordering & pricing", [
@@ -28,6 +30,7 @@ const FAQ = [
 export default function Faq() {
   return (
     <>
+      <JsonLd data={faqSchema(FAQ)} />
       <PageHead crumbs={[{ label: "Help & FAQ" }]} eyebrow="Help & FAQ" title="Answers before you call">
         Can't find it here? Message the right desk from the contact page — most replies come within minutes.
       </PageHead>

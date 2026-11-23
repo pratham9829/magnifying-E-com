@@ -7,6 +7,8 @@ import { StoreProvider } from "@/components/StoreProvider";
 import { getCurrentUser } from "@/lib/auth";
 import { getCategories } from "@/lib/products";
 import { SITE } from "@/data/site";
+import JsonLd from "@/components/JsonLd";
+import { siteGraph } from "@/lib/schema";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -22,17 +24,6 @@ export const metadata = {
 
 export const viewport = { themeColor: "#101b35", width: "device-width", initialScale: 1 };
 
-const orgSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE.name,
-  legalName: SITE.company,
-  url: siteUrl,
-  email: SITE.email,
-  telephone: SITE.counterPhone.tel,
-  foundingDate: String(SITE.since),
-  address: { "@type": "PostalAddress", streetAddress: "22 Godown, Sudarshanpura Industrial Area", addressLocality: "Jaipur", addressRegion: "Rajasthan", postalCode: "302006", addressCountry: "IN" },
-};
 
 export default async function RootLayout({ children }) {
   const [user, categories] = await Promise.all([getCurrentUser(), getCategories()]);
@@ -42,7 +33,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en-IN" data-scroll-behavior="smooth">
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+        <JsonLd data={siteGraph()} />
         <StoreProvider userId={user?.id || null}>
           <Header viewer={viewer} categories={navCats} />
           <main id="main">{children}</main>

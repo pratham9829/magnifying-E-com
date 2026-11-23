@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { BANNERS, IMG } from "@/data/site";
+import JsonLd from "@/components/JsonLd";
+import { webPageSchema } from "@/lib/schema";
 
-export const metadata = { title: "About us" };
+export const metadata = { title: "About us", description: "Magnifying Solutions — authorized IT hardware distributor in Jaipur since 2008, with counters in Jaipur and Kota.", alternates: { canonical: "/about" } };
 
 const TIMELINE = [
   ["2008", "Opened as a single hardware counter in Jaipur."],
@@ -22,6 +24,7 @@ const COMMITMENTS = [
 export default function About() {
   return (
     <>
+      <JsonLd data={webPageSchema("AboutPage", "About Magnifying Solutions", "/about", "Authorized IT hardware distributor in Jaipur since 2008.")} />
       <section className="hero">
         <div className="wrap">
           <div>

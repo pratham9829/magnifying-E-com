@@ -3,6 +3,8 @@ import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import Listing from "@/components/Listing";
 import { getCategories, getAllProducts, toCard } from "@/lib/products";
+import JsonLd from "@/components/JsonLd";
+import { collectionSchema } from "@/lib/schema";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -27,6 +29,7 @@ export default async function CategoryPage({ params, searchParams }) {
 
   return (
     <>
+      <JsonLd data={collectionSchema({ name: cat.name, description: cat.blurb, path: `/category/${slug}`, products })} />
       <PageHead crumbs={[{ label: "Categories", href: "/categories" }, { label: cat.name, href: `/category/${slug}` }, ...(sub ? [{ label: sub }] : [])]} eyebrow={`${cat.count} products`} title={sub ? `${sub}` : cat.name}>
         {cat.blurb}. Prices exclude GST — sign in as a dealer to see your dealer rate.
       </PageHead>
