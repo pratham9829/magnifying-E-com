@@ -54,7 +54,6 @@ export default function Header({ viewer, categories }) {
 
       <header className="header" onMouseLeave={closeMega}>
         <div className="wrap header-main">
-          <button className="menu-toggle" aria-label="Open menu" onClick={() => setDrawer(true)}><Icon name="menu" size={24} /></button>
           <Logo />
           <SearchBox />
           <div className="header-actions">
@@ -79,6 +78,7 @@ export default function Header({ viewer, categories }) {
               {cart.count > 0 && <span className="count">{cart.count}</span>}
               <span className="hact-label">{cart.count ? rupee(cart.subtotal) : "Cart"}</span>
             </Link>
+            <button className="menu-toggle" aria-label="Open menu" aria-expanded={drawer} onClick={() => setDrawer(true)}><Icon name="menu" size={24} /></button>
           </div>
         </div>
 
