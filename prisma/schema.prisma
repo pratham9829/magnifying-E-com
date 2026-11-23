@@ -1,0 +1,273 @@
+// Magnifying Solutions e-commerce database.
+// Local development uses SQLite (zero setup). For production on Vercel, switch
+// `provider` to "postgresql" and point DATABASE_URL at a hosted Postgres
+// (Neon, Supabase, Railway…), then run `npx prisma db push`.
+// JSON-ish fields are stored as strings so the schema works on both engines.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  phone        String?
+  role         String   @default("CUSTOMER") // CUSTOMER | DEALER | ADMIN
+  dealerStatus String   @default("NONE")     // NONE | PENDING | APPROVED | REJECTED
+  businessName String?
+  gstin        String?
+  businessType String?
+  city         String?
+  dealerNote   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions    Session[]
+  resets      PasswordResetToken[]
+  addresses   Address[]
+  cartItems   CartItem[]
+  wishlist    WishlistItem[]
+  orders      Order[]
+  quotations  Quotation[]
+  enquiries   Enquiry[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Address {
+  id        String   @id @default(cuid())
+  userId    String
+  label     String   @default("Office")
+  name      String
+  phone     String
+  line1     String
+  line2     String?
+  city      String
+  state     String
+  pincode   String
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Category {
+  id       String     @id @default(cuid())
+  slug     String     @unique
+  name     String
+  blurb    String     @default("")
+  icon     String     @default("grid")
+  subs     String     @default("[]") // JSON array of sub-category names
+  sort     Int        @default(0)
+  products Product[]
+}
+
+model Brand {
+  id       String    @id @default(cuid())
+  slug     String    @unique
+  name     String    @unique
+  products Product[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  sku         String
+  hsn         String?
+  brandId     String
+  categoryId  String
+  sub         String   @default("")
+  price       Int?     // public price in ₹, excl. GST. null = price on request
+  dealerPrice Int?     // visible only to approved dealers
+  mrp         Int?
+  wasPrice    Int?     // strike-through price for deals
+  stock       Int      @default(0)
+  images      String   @default("[]") // JSON array of image paths
+  imageIsRep  Boolean  @default(false)
+  summary     String   @default("")
+  overview    String   @default("")
+  highlights  String   @default("[]") // JSON array
+  features    String   @default("[]") // JSON [{title,text}]
+  specs       String   @default("[]") // JSON [{group, rows:[[k,v]]}]
+  warranty    String   @default("")
+  sourceUrl   String?
+  tags        String   @default("") // comma list: deal,new,fast,featured
+  isActive    Boolean  @default(true)
+  views       Int      @default(0)
+  salesCount  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  brand      Brand          @relation(fields: [brandId], references: [id])
+  category   Category       @relation(fields: [categoryId], references: [id])
+  cartItems  CartItem[]
+  wishlisted WishlistItem[]
+  orderItems OrderItem[]
+
+  @@index([categoryId])
+  @@index([brandId])
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  userId    String
+  productId String
+  qty       Int
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id                String    @id @default(cuid())
+  number            String    @unique
+  userId            String?
+  email             String
+  phone             String
+  status            String    @default("PENDING")  // PENDING CONFIRMED PROCESSING SHIPPED OUT_FOR_DELIVERY DELIVERED CANCELLED
+  paymentStatus     String    @default("PENDING")  // PENDING PAID FAILED REFUNDED COD AWAITING_TRANSFER
+  paymentMethod     String                         // RAZORPAY | BANK_TRANSFER | COD
+  razorpayOrderId   String?   @unique
+  razorpayPaymentId String?
+  subtotal          Int
+  discount          Int       @default(0)
+  shippingFee       Int
+  gstAmount         Int
+  total             Int
+  billing           String    // JSON address
+  shipping          String    // JSON address
+  gstin             String?
+  businessName      String?
+  deliveryMethod    String    @default("courier")
+  courier           String?
+  trackingNumber    String?
+  estimatedDelivery DateTime?
+  cancelRequested   Boolean   @default(false)
+  cancelReason      String?
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  user   User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items  OrderItem[]
+  events OrderEvent[]
+
+  @@index([userId])
+}
+
+model OrderItem {
+  id        String   @id @default(cuid())
+  orderId   String
+  productId String?
+  name      String
+  sku       String
+  hsn       String?
+  price     Int
+  qty       Int
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+}
+
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  status    String
+  note      String?
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Quotation {
+  id           String   @id @default(cuid())
+  number       String   @unique
+  userId       String?
+  name         String
+  firm         String?
+  mobile       String
+  email        String?
+  gstin        String?
+  city         String
+  timeline     String?
+  items        String   // free text / parsed BOM, one line per item
+  fileName     String?
+  status       String   @default("NEW") // NEW IN_REVIEW QUOTED ACCEPTED CLOSED REJECTED
+  response     String?
+  quotedAmount Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model Enquiry {
+  id        String   @id @default(cuid())
+  number    String   @unique
+  type      String   // CONTACT | TICKET | RMA
+  userId    String?
+  name      String
+  email     String?
+  mobile    String
+  business  String?
+  topic     String
+  orderRef  String?
+  message   String
+  status    String   @default("OPEN") // OPEN IN_PROGRESS RESOLVED CLOSED
+  reply     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  company   String?
+  quote     String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
