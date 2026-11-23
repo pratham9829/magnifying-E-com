@@ -9,7 +9,7 @@ import { rupee, hasPrice, savePct } from "@/lib/pricing";
 export function StockBadge({ stock }) {
   if (stock > 10) return <span className="stock in">In stock</span>;
   if (stock > 0) return <span className="stock low">Only {stock} left</span>;
-  return <span className="stock out">Out of stock · on order</span>;
+  return <span className="stock order">Available on order</span>;
 }
 
 export default function ProductCard({ product: p }) {

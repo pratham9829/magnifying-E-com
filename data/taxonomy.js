@@ -17,7 +17,7 @@ export const TAXONOMY = [
   {
     slug: "servers-networking", name: "Servers & Networking", icon: "network",
     blurb: "Servers, switches, routers, Wi-Fi, firewalls and racks",
-    subs: ["Servers", "Switches", "Routers", "Wi-Fi access points", "Firewalls", "Racks & cabling"],
+    subs: ["Servers", "PoE switches", "Switches", "Routers", "Wi-Fi access points", "Firewalls", "Network & CCTV cables", "Racks & cabling"],
     legacy: ["networking", "accessories-cctv-and-networking"],
   },
   {
@@ -29,7 +29,7 @@ export const TAXONOMY = [
   {
     slug: "cctv-surveillance", name: "CCTV & Surveillance", icon: "camera",
     blurb: "IP and HD cameras, DVR/NVR, surveillance drives and biometrics",
-    subs: ["CCTV cameras", "DVR & NVR", "Surveillance HDD", "Biometric & access control", "CCTV accessories"],
+    subs: ["IP cameras", "HD cameras", "PTZ & speed dome cameras", "NVR", "DVR", "Surveillance HDD", "Keyboard controllers", "Biometric & access control", "CCTV accessories"],
     legacy: ["security"],
   },
   {
@@ -59,10 +59,13 @@ export const TAXONOMY = [
   {
     slug: "software-storage", name: "Software & Storage", icon: "disk",
     blurb: "Antivirus, OS licences, pen drives, memory cards, SSDs and HDDs",
-    subs: ["Pen drives", "Memory cards", "Portable SSD", "External HDD", "Internal HDD", "Internal SSD", "Antivirus & software"],
+    subs: ["Pen drives", "Memory cards", "Portable SSD", "External HDD", "Internal HDD", "Internal SSD", "VMS software", "Antivirus & software"],
     legacy: ["storage", "software"],
   },
 ];
+
+// Sub-categories replaced by finer ones; removed from the database only when no product uses them.
+export const RETIRED_SUBS = ["CCTV cameras", "DVR & NVR"];
 
 export const LEGACY_REDIRECTS = TAXONOMY.flatMap((c) =>
   c.legacy.map((old) => ({ source: `/category/${old}`, destination: `/category/${c.slug}`, permanent: true }))

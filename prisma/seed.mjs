@@ -22,7 +22,10 @@ const prisma = new PrismaClient();
 // Default: create missing rows only (safe on every deploy — admin edits are kept).
 // `--update` refreshes existing catalogue rows from the files in /data.
 const UPDATE = process.argv.includes("--update");
-const { TAXONOMY, mapCategory } = await load("data/taxonomy.js");
+const { TAXONOMY, mapCategory, RETIRED_SUBS } = await load("data/taxonomy.js");
+// Brand catalogues stored as ready-made product records (e.g. Securus CCTV range)
+const securusFile = path.join(root, "data/securus.json");
+const BRAND_CATALOGUE = fs.existsSync(securusFile) ? JSON.parse(fs.readFileSync(securusFile, "utf8")) : [];
 const { SEED_PRODUCTS, BRANDS } = await load("data/seed-products.js");
 const { STOCK_PRODUCTS } = await load("data/stock.js");
 const DETAILS = JSON.parse(fs.readFileSync(path.join(root, "data/details.json"), "utf8"));
@@ -33,16 +36,23 @@ const J = (v) => JSON.stringify(v ?? []);
 async function main() {
   // Categories
   for (const [i, c] of TAXONOMY.entries()) {
-    await prisma.category.upsert({
-      where: { slug: c.slug },
-      update: UPDATE ? { name: c.name, blurb: c.blurb, icon: c.icon, subs: J(c.subs), sort: i } : {},
-      create: { slug: c.slug, name: c.name, blurb: c.blurb, icon: c.icon, subs: J(c.subs), sort: i },
-    });
+    const existing = await prisma.category.findUnique({ where: { slug: c.slug } });
+    if (!existing) {
+      await prisma.category.create({ data: { slug: c.slug, name: c.name, blurb: c.blurb, icon: c.icon, subs: J(c.subs), sort: i } });
+    } else if (UPDATE) {
+      await prisma.category.update({ where: { slug: c.slug }, data: { name: c.name, blurb: c.blurb, icon: c.icon, subs: J(c.subs), sort: i } });
+    } else {
+      // Merge in new sub-categories (keeps any the admin added); drop retired ones nobody uses.
+      const current = JSON.parse(existing.subs || "[]");
+      const used = new Set((await prisma.product.findMany({ where: { categoryId: existing.id }, select: { sub: true } })).map((x) => x.sub));
+      const ordered = [...c.subs, ...current.filter((s) => !c.subs.includes(s))].filter((s) => !(RETIRED_SUBS.includes(s) && !used.has(s)));
+      if (J(ordered) !== existing.subs) await prisma.category.update({ where: { slug: c.slug }, data: { subs: J(ordered) } });
+    }
   }
   const cats = Object.fromEntries((await prisma.category.findMany()).map((c) => [c.slug, c.id]));
 
   // Brands
-  const brandNames = new Set([...BRANDS.map((b) => b.name), ...SEED_PRODUCTS.map((p) => p.brand), ...STOCK_PRODUCTS.map((p) => p.brand)]);
+  const brandNames = new Set([...BRANDS.map((b) => b.name), ...SEED_PRODUCTS.map((p) => p.brand), ...STOCK_PRODUCTS.map((p) => p.brand), ...BRAND_CATALOGUE.map((p) => p.brand)]);
   for (const name of brandNames) {
     await prisma.brand.upsert({ where: { slug: slugify(name) }, update: UPDATE ? { name } : {}, create: { slug: slugify(name), name } });
   }
@@ -92,6 +102,22 @@ async function main() {
         await prisma.product.update({ where: { slug: p.slug }, data: { images: J(images) } });
       }
     }
+  }
+
+  // Brand catalogue records (already in final shape)
+  for (const p of BRAND_CATALOGUE) {
+    const data = {
+      name: p.name, sku: p.sku, hsn: p.hsn || null,
+      brandId: brands[p.brand], categoryId: cats[p.category], sub: p.sub,
+      price: typeof p.price === "number" ? p.price : null, mrp: null, wasPrice: null,
+      stock: p.stock ?? 0, images: J(p.images), imageIsRep: false,
+      summary: p.summary || "", overview: p.overview || "",
+      highlights: J(p.highlights), features: J(p.features), specs: J(p.specs),
+      warranty: p.warranty || "", sourceUrl: p.sourceUrl || null, tags: (p.tags || []).join(","),
+    };
+    const existing = await prisma.product.findUnique({ where: { slug: p.slug }, select: { id: true } });
+    if (!existing) await prisma.product.create({ data: { slug: p.slug, ...data } });
+    else if (UPDATE) await prisma.product.update({ where: { slug: p.slug }, data });
   }
 
   // Admin user

@@ -142,7 +142,16 @@ export default async function ProductPage({ params }) {
               <div className="spec-group" key={g.group + gi}>
                 {g.group && <h4>{g.group}</h4>}
                 <table className="specs"><tbody>
-                  {g.rows.map(([k, v], i) => <tr key={k + i}><th scope="row">{k}</th><td style={{ whiteSpace: "pre-line" }}>{v}</td></tr>)}
+                  {g.rows.map(([k, v], i) => (
+                    <tr key={k + i}>
+                      <th scope="row">{k}</th>
+                      <td style={{ whiteSpace: "pre-line" }}>
+                        {/^https?:\/\//.test(String(v))
+                          ? <a href={v} target="_blank" rel="noopener nofollow" style={{ color: "var(--brand)", fontWeight: 600 }}>Download <Icon name="arrow" size={13} /></a>
+                          : v}
+                      </td>
+                    </tr>
+                  ))}
                 </tbody></table>
               </div>
             )) : <p className="muted">Detailed specifications are available on request from the sales desk.</p>}

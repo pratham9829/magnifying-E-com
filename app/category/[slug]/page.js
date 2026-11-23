@@ -37,7 +37,7 @@ export default async function CategoryPage({ params, searchParams }) {
         <div className="wrap">
           <div className="chips" style={{ marginBottom: 20 }}>
             <Link href={`/category/${slug}`} className="chip" style={{ padding: "6px 12px", fontSize: 13, ...(sub ? {} : { borderColor: "var(--brand)", color: "var(--brand)" }) }}>All</Link>
-            {cat.subs.map((s) => (
+            {cat.subs.filter((s) => s === sub || products.some((p) => p.sub === s)).map((s) => (
               <Link key={s} href={`/category/${slug}?sub=${encodeURIComponent(s)}`} className="chip" style={{ padding: "6px 12px", fontSize: 13, background: "#fff", ...(s === sub ? { borderColor: "var(--brand)", color: "var(--brand)" } : {}) }}>{s}</Link>
             ))}
           </div>
