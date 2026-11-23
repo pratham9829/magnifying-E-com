@@ -37,10 +37,17 @@ Sign in at `/login` with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env` → you la
 3. Orders are created server-side with server-computed totals; an order is only marked **Paid** after the payment signature (or webhook signature) is verified. Card/UPI details never touch this server.
 
 ## Deploying to Vercel
-1. Create a Postgres database (Neon, Supabase, Vercel Postgres…).
-2. In `prisma/schema.prisma` change `provider = "sqlite"` to `provider = "postgresql"`.
-3. Set all env vars in Vercel, then run once against the production DB: `npx prisma db push && npm run db:seed`.
-4. Configure Cloudinary for image uploads and Resend for email.
+1. Vercel → project → **Storage → Create Database → Neon (Postgres)** → connect it to the project
+   (this adds `DATABASE_URL` automatically). Any PostgreSQL URL works.
+2. Vercel → **Settings → Environment Variables**: add `NEXT_PUBLIC_SITE_URL` (your domain),
+   `ADMIN_EMAIL`, `ADMIN_PASSWORD`, plus the optional keys above.
+3. Redeploy. The build automatically switches Prisma to PostgreSQL (`prisma/select-provider.mjs`),
+   creates/updates the tables and seeds anything missing (`prisma/deploy-db.mjs`). Existing data is
+   never overwritten, so admin edits survive redeploys.
+4. Configure Cloudinary for admin image uploads and Resend for email.
+
+If `DATABASE_URL` is missing or isn't a Postgres URL, the build stops with a message explaining what to set.
+To deliberately overwrite catalogue rows from `/data`, run `npm run db:refresh-catalogue` against that database.
 
 ## Scripts
 - `npm run dev` / `npm run build` / `npm start`

@@ -4,6 +4,8 @@
 import { prisma, parseJSON } from "@/lib/db";
 import { SITE_URL, absImg } from "@/lib/schema";
 
+// Generated on request (cached for an hour) — never at build time, so a build can't fail on it.
+export const dynamic = "force-dynamic";
 export const revalidate = 3600;
 
 const STATIC = [
@@ -28,11 +30,16 @@ const STATIC = [
 ];
 
 export default async function sitemap() {
-  const [products, cats, brands] = await Promise.all([
-    prisma.product.findMany({ where: { isActive: true }, select: { slug: true, name: true, images: true, updatedAt: true, categoryId: true, brandId: true } }),
-    prisma.category.findMany({ select: { id: true, slug: true } }),
-    prisma.brand.findMany({ select: { id: true, slug: true } }),
-  ]);
+  let products = [], cats = [], brands = [];
+  try {
+    [products, cats, brands] = await Promise.all([
+      prisma.product.findMany({ where: { isActive: true }, select: { slug: true, name: true, images: true, updatedAt: true, categoryId: true, brandId: true } }),
+      prisma.category.findMany({ select: { id: true, slug: true } }),
+      prisma.brand.findMany({ select: { id: true, slug: true } }),
+    ]);
+  } catch (e) {
+    console.error("[sitemap] database unavailable — serving static pages only", e.message);
+  }
   const latest = (ids, key) => {
     const dates = products.filter((p) => ids === p[key]).map((p) => p.updatedAt.getTime());
     return dates.length ? new Date(Math.max(...dates)) : undefined;

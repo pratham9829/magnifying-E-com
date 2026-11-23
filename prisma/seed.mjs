@@ -19,6 +19,9 @@ if (fs.existsSync(envFile)) {
 }
 
 const prisma = new PrismaClient();
+// Default: create missing rows only (safe on every deploy — admin edits are kept).
+// `--update` refreshes existing catalogue rows from the files in /data.
+const UPDATE = process.argv.includes("--update");
 const { TAXONOMY, mapCategory } = await load("data/taxonomy.js");
 const { SEED_PRODUCTS, BRANDS } = await load("data/seed-products.js");
 const { STOCK_PRODUCTS } = await load("data/stock.js");
@@ -32,7 +35,7 @@ async function main() {
   for (const [i, c] of TAXONOMY.entries()) {
     await prisma.category.upsert({
       where: { slug: c.slug },
-      update: { name: c.name, blurb: c.blurb, icon: c.icon, subs: J(c.subs), sort: i },
+      update: UPDATE ? { name: c.name, blurb: c.blurb, icon: c.icon, subs: J(c.subs), sort: i } : {},
       create: { slug: c.slug, name: c.name, blurb: c.blurb, icon: c.icon, subs: J(c.subs), sort: i },
     });
   }
@@ -41,7 +44,7 @@ async function main() {
   // Brands
   const brandNames = new Set([...BRANDS.map((b) => b.name), ...SEED_PRODUCTS.map((p) => p.brand), ...STOCK_PRODUCTS.map((p) => p.brand)]);
   for (const name of brandNames) {
-    await prisma.brand.upsert({ where: { slug: slugify(name) }, update: { name }, create: { slug: slugify(name), name } });
+    await prisma.brand.upsert({ where: { slug: slugify(name) }, update: UPDATE ? { name } : {}, create: { slug: slugify(name), name } });
   }
   const brands = Object.fromEntries((await prisma.brand.findMany()).map((b) => [b.name, b.id]));
 
@@ -78,7 +81,7 @@ async function main() {
     };
     await prisma.product.upsert({
       where: { slug: p.slug },
-      update: data,
+      update: UPDATE ? data : {},
       create: { slug: p.slug, ...data, createdAt: new Date(base + (p.added ?? -1) * 3600_000) },
     });
   }
