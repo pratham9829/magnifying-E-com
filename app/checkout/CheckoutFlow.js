@@ -68,7 +68,7 @@ export default function CheckoutFlow({ user, addresses, config }) {
   const [busy, setBusy] = useState(false);
   const [serverError, setServerError] = useState("");
 
-  const lines = cart.lines.filter((l) => hasPrice(l.product));
+  const lines = cart.lines.filter((l) => hasPrice(l.product) && l.product.stock > 0);
   const skipped = cart.lines.length - lines.length;
   const totals = useMemo(() => computeTotals(lines.map((l) => ({ price: l.product.price, qty: l.qty, wasPrice: l.product.isDealerPrice ? null : l.product.wasPrice })), method), [lines, method]);
   const ship = sameShip ? billing : shipping;
@@ -80,7 +80,7 @@ export default function CheckoutFlow({ user, addresses, config }) {
     return (
       <div className="empty">
         <h3>Nothing to check out</h3>
-        <p className="muted">{skipped ? "Your cart only has price-on-request items — request a quotation for those." : "Your cart is empty."}</p>
+        <p className="muted">{skipped ? "Your cart only has items that need a quote (price on request or out of stock). Request a quotation from your cart." : "Your cart is empty."}</p>
         <Link href={skipped ? "/cart" : "/categories"} className="btn btn-primary">{skipped ? "Back to cart" : "Continue shopping"}</Link>
       </div>
     );
@@ -197,7 +197,7 @@ export default function CheckoutFlow({ user, addresses, config }) {
                   <b>{rupee(l.qty * l.product.price)}</b>
                 </div>
               ))}
-              {skipped > 0 && <div className="notice notice-warn" style={{ fontSize: 13 }}>{skipped} price-on-request item{skipped > 1 ? "s stay" : " stays"} in your cart for a separate quotation.</div>}
+              {skipped > 0 && <div className="notice notice-warn" style={{ fontSize: 13 }}>{skipped} item{skipped > 1 ? "s that need" : " that needs"} a quote (price on request or out of stock) will stay in your cart for a separate quotation.</div>}
               <div className="field"><label htmlFor="notes">Order notes (optional)</label><textarea id="notes" rows={3} maxLength={500} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Delivery instructions, PO number…" /></div>
             </div>
           )}

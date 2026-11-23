@@ -38,20 +38,20 @@ export function BuyBox({ product: p }) {
       </div>
 
       <div className="buy-row">
+        <button type="button" className={canBuy ? "btn btn-outline" : "btn btn-primary"} onClick={() => cart.add(p.slug, qty, p)}><Icon name="cart" size={17} /> Add to cart</button>
         {canBuy ? (
-          <>
-            <button type="button" className="btn btn-outline" onClick={() => cart.add(p.slug, qty, p)}><Icon name="cart" size={17} /> Add to cart</button>
-            <button type="button" className="btn btn-primary" onClick={() => { cart.add(p.slug, qty, p); router.push("/checkout"); }}>Buy now</button>
-          </>
+          <button type="button" className="btn btn-primary" onClick={() => { cart.add(p.slug, qty, p); router.push("/checkout"); }}>Buy now</button>
         ) : (
-          <>
-            <Link className="btn btn-primary" href={`/quotation?item=${p.slug}&qty=${qty}`}><Icon name="file" size={17} /> {priced ? "Request quotation" : "Get best price"}</Link>
-            <a className="btn btn-wa" href={waLink(SITE.whatsappSales.num, msg)} target="_blank" rel="noopener"><Icon name="whatsapp" size={17} /> WhatsApp</a>
-          </>
+          <a className="btn btn-wa" href={waLink(SITE.whatsappSales.num, msg)} target="_blank" rel="noopener"><Icon name="whatsapp" size={17} /> Get best price</a>
         )}
       </div>
+      {!canBuy && (
+        <p className="muted" style={{ fontSize: 13, margin: "-4px 0 12px" }}>
+          {priced ? "Currently out of stock" : "Price on request"} — add it to your cart and we’ll quote it with the rest of your order.
+        </p>
+      )}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        {canBuy && <Link className="btn btn-outline btn-sm" href={`/quotation?item=${p.slug}&qty=${Math.max(qty, 10)}`}><Icon name="file" size={15} /> Bulk quotation</Link>}
+        <Link className="btn btn-outline btn-sm" href={`/quotation?item=${p.slug}&qty=${Math.max(qty, canBuy ? 10 : 1)}`}><Icon name="file" size={15} /> {canBuy ? "Bulk quotation" : "Request quotation"}</Link>
         <button type="button" className={`btn btn-outline btn-sm`} onClick={() => wishlist.toggle(p.slug, p)} aria-pressed={wished} style={wished ? { color: "var(--red)", borderColor: "#fecaca" } : undefined}>
           <Icon name="heart" size={15} /> {wished ? "Saved" : "Wishlist"}
         </button>

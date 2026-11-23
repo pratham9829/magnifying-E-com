@@ -57,16 +57,8 @@ export default function ProductCard({ product: p }) {
         </div>
       </div>
       <div className="pcard-foot">
-        {priced && p.stock > 0 ? (
-          <button className="btn btn-primary btn-sm" onClick={() => cart.add(p.slug, 1, p)}><Icon name="cart" size={15} /> Add to cart</button>
-        ) : (
-          <Link className="btn btn-primary btn-sm" href={`/quotation?item=${p.slug}`}><Icon name="file" size={15} /> Get quote</Link>
-        )}
-        {priced ? (
-          <Link className="btn btn-outline btn-sm" href={`/quotation?item=${p.slug}&qty=10`} title="Request a bulk quotation">Bulk quote</Link>
-        ) : (
-          <Link className="btn btn-outline btn-sm" href={href}>Details</Link>
-        )}
+        <button className="btn btn-primary btn-sm" onClick={() => cart.add(p.slug, 1, p)}><Icon name="cart" size={15} /> Add to cart</button>
+        <Link className="btn btn-outline btn-sm" href={href}>Details</Link>
       </div>
     </article>
   );

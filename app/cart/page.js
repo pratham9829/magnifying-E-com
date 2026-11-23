@@ -10,8 +10,10 @@ import { computeTotals, DELIVERY_METHODS, hasPrice, rupee } from "@/lib/pricing"
 export default function CartPage() {
   const { cart, wishlist, ready } = useStore();
   const [method, setMethod] = useState("courier");
-  const priced = cart.lines.filter((l) => hasPrice(l.product));
-  const quoteOnly = cart.lines.filter((l) => !hasPrice(l.product));
+  // Payable now = has a price and is in stock. Everything else is quoted by the desk.
+  const payable = (p) => hasPrice(p) && p.stock > 0;
+  const priced = cart.lines.filter((l) => payable(l.product));
+  const quoteOnly = cart.lines.filter((l) => !payable(l.product));
   const totals = computeTotals(priced.map((l) => ({ price: l.product.price, qty: l.qty, wasPrice: l.product.isDealerPrice ? null : l.product.wasPrice })), method);
   const overStock = priced.filter((l) => l.qty > l.product.stock);
 
@@ -52,7 +54,7 @@ export default function CartPage() {
                 {quoteOnly.length > 0 && (
                   <div className="panel" style={{ padding: 0 }}>
                     <div style={{ padding: "16px 18px", borderBottom: "1px solid var(--line)", display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-                      <div><b>Price-on-request items</b><div className="muted" style={{ fontSize: 13 }}>These are quoted by the desk and can’t be paid online yet.</div></div>
+                      <div><b>Items to be quoted</b><div className="muted" style={{ fontSize: 13 }}>Price-on-request or out-of-stock items — the desk confirms price and availability before payment.</div></div>
                       <Link href={quoteLink} className="btn btn-primary btn-sm"><Icon name="file" size={15} /> Request quote for these</Link>
                     </div>
                     {quoteOnly.map((l) => <Line key={l.slug} l={l} cart={cart} onSave={() => moveToWishlist(l)} />)}
@@ -103,8 +105,8 @@ function Line({ l, cart, onSave }) {
         <span className="pcard-brand">{p.brand} <span className="sku">{p.sku}</span></span>
         <Link href={`/product/${l.slug}`} style={{ display: "block", fontWeight: 600, color: "var(--ink)" }}>{p.name}</Link>
         <span className="muted" style={{ fontSize: 13 }}>
-          {hasPrice(p) ? `${rupee(p.price)} each + GST${p.isDealerPrice ? " · dealer rate" : ""}` : "Price on request"}
-          {hasPrice(p) && l.qty > p.stock && <b style={{ color: "var(--amber)" }}> · only {p.stock} in stock</b>}
+          {hasPrice(p) ? `${rupee(p.price)} each + GST${p.isDealerPrice ? " · dealer rate" : ""}${p.stock <= 0 ? " · out of stock" : ""}` : "Price on request"}
+          {hasPrice(p) && p.stock > 0 && l.qty > p.stock && <b style={{ color: "var(--amber)" }}> · only {p.stock} in stock</b>}
         </span>
         <div style={{ display: "flex", gap: 16, alignItems: "center", marginTop: 8, flexWrap: "wrap" }}>
           <div className="qty" style={{ transform: "scale(.92)", transformOrigin: "left" }}>
@@ -116,7 +118,7 @@ function Line({ l, cart, onSave }) {
           <button className="linkbtn danger" onClick={() => cart.remove(l.slug)}>Remove</button>
         </div>
       </div>
-      <b style={{ fontFamily: "var(--display)", fontSize: 18, color: "var(--ink)", whiteSpace: "nowrap" }}>{hasPrice(p) ? rupee(p.price * l.qty) : "Quote"}</b>
+      <b style={{ fontFamily: "var(--display)", fontSize: 18, color: "var(--ink)", whiteSpace: "nowrap" }}>{hasPrice(p) && p.stock > 0 ? rupee(p.price * l.qty) : "Quote"}</b>
     </div>
   );
 }

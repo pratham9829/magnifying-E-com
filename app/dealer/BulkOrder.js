@@ -10,9 +10,8 @@ import { hasPrice, rupee } from "@/lib/pricing";
 export default function BulkOrder() {
   const [state, action, pending] = useActionState(resolveBulk, null);
   const { cart } = useStore();
-  const buyable = (state?.matched || []).filter((m) => hasPrice(m.product));
-  const quoteOnly = (state?.matched || []).filter((m) => !hasPrice(m.product));
-  const quoteText = [...quoteOnly.map((m) => `${m.qty} x ${m.product.name} (${m.product.sku})`), ...(state?.unmatched || [])].join("\n");
+  const buyable = state?.matched || [];
+  const quoteText = (state?.unmatched || []).join("\n");
 
   return (
     <div className="form">

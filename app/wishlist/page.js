@@ -8,7 +8,7 @@ import { hasPrice } from "@/lib/pricing";
 
 export default function WishlistPage() {
   const { wishlist, cart, ready } = useStore();
-  const movable = wishlist.items.filter((p) => hasPrice(p) && p.stock > 0);
+  const movable = wishlist.items;
   const moveAll = () => { movable.forEach((p) => { cart.add(p.slug, 1, p); wishlist.toggle(p.slug, p); }); };
 
   return (
@@ -30,7 +30,7 @@ export default function WishlistPage() {
                 {wishlist.items.map((p) => (
                   <div key={p.slug} style={{ display: "grid", gap: 8 }}>
                     <ProductCard product={p} />
-                    {hasPrice(p) && p.stock > 0 && <button className="btn btn-outline btn-sm" onClick={() => { cart.add(p.slug, 1, p); wishlist.toggle(p.slug, p); }}>Move to cart</button>}
+                    {<button className="btn btn-outline btn-sm" onClick={() => { cart.add(p.slug, 1, p); wishlist.toggle(p.slug, p); }}>Move to cart</button>}
                   </div>
                 ))}
               </div>

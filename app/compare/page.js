@@ -62,9 +62,7 @@ export default function ComparePage() {
                           <Link href={`/product/${p.slug}`} style={{ display: "block", height: 130, margin: "4px 0 10px" }}><ProductImage product={p} /></Link>
                           <Link href={`/product/${p.slug}`} style={{ fontWeight: 600, color: "var(--ink)", fontSize: 14 }}>{p.name}</Link>
                           <div style={{ marginTop: 10 }}>
-                            {hasPrice(p) && p.stock > 0
-                              ? <button className="btn btn-primary btn-sm btn-block" onClick={() => cart.add(p.slug, 1, p)}>Add to cart</button>
-                              : <Link className="btn btn-outline btn-sm btn-block" href={`/quotation?item=${p.slug}`}>Get quote</Link>}
+                            <button className="btn btn-primary btn-sm btn-block" onClick={() => cart.add(p.slug, 1, p)}>Add to cart</button>
                           </div>
                         </td>
                       ))}
