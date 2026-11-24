@@ -5087,12 +5087,16 @@
   ]
  },
  "hp-laserjet-pro-p1108-plus-printer": {
-  "source": null,
-  "images": [],
+  "source": "https://www.hp.com/bd-en/products/printers/product-details/2101450193",
+  "images": [
+   "/products/hp-laserjet-p1108-plus.webp",
+   "/products/hp-laserjet-p1108-plus-2.webp"
+  ],
   "overview": "",
   "highlights": [],
   "features": [],
-  "specs": []
+  "specs": [],
+  "rep": false
  },
  "hp-laserjet-pro-mfp-4104dw-printer": {
   "source": "https://www.hp.com/in-en/shop/products/printers/hp-laserjet-pro-mfp-4104dw-printer-2z632a-acj",
@@ -7042,27 +7046,36 @@
  },
  "hp-laserjet-tank-mfp-2606sdw-printer": {
   "source": null,
-  "images": [],
+  "images": [
+   "/products/hp-laserjet-tank-2606sdw.webp"
+  ],
   "overview": "",
   "highlights": [],
   "features": [],
-  "specs": []
+  "specs": [],
+  "rep": false
  },
  "hp-laserjet-tank-mfp-1005-printer": {
   "source": null,
-  "images": [],
+  "images": [
+   "/products/hp-laserjet-tank-1005.webp"
+  ],
   "overview": "",
   "highlights": [],
   "features": [],
-  "specs": []
+  "specs": [],
+  "rep": false
  },
  "hp-laserjet-pro-mfp-m128fn-printer": {
   "source": null,
-  "images": [],
+  "images": [
+   "/products/hp-laserjet-m128fn.webp"
+  ],
   "overview": "",
   "highlights": [],
   "features": [],
-  "specs": []
+  "specs": [],
+  "rep": false
  },
  "hp-laserjet-pro-mfp-m126a-printer": {
   "source": null,
@@ -9017,20 +9030,27 @@
   ]
  },
  "hp-ink-tank-516-printer": {
-  "source": null,
-  "images": [],
+  "source": "https://www.hp.com/emea_africa-en/products/printers/product-details/23394948",
+  "images": [
+   "/products/hp-ink-tank-516.webp"
+  ],
   "overview": "",
   "highlights": [],
   "features": [],
-  "specs": []
+  "specs": [],
+  "rep": false
  },
  "hp-smart-tank-500-all-in-one-printer": {
-  "source": null,
-  "images": [],
+  "source": "https://www.hp.com/lk-en/products/printers/product-details/23394959",
+  "images": [
+   "/products/hp-smart-tank-500.webp",
+   "/products/hp-smart-tank-500-2.webp"
+  ],
   "overview": "",
   "highlights": [],
   "features": [],
-  "specs": []
+  "specs": [],
+  "rep": false
  },
  "hp-smart-tank-520-all-in-one-printer-basalt": {
   "source": null,

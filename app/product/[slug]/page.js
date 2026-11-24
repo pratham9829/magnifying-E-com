@@ -37,7 +37,7 @@ export default async function ProductPage({ params }) {
     .slice(0, 4);
   const priced = hasPrice(p);
   const pct = savePct(p);
-  const brandLabel = p.brand.charAt(0) + p.brand.slice(1).toLowerCase();
+  const brandLabel = p.brand.length <= 3 ? p.brand : p.brand.charAt(0) + p.brand.slice(1).toLowerCase(); // HP, APC, WD stay capitalised
   const specGroups = p.specs.filter((g) => g.rows?.length);
 
   return (
