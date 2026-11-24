@@ -90,6 +90,26 @@ h1 em, h2 em { font-style: normal; color: var(--accent); }
 .topstrip span, .topstrip a { display: inline-flex; align-items: center; gap: 6px; }
 .topstrip a:hover { color: #fff; }
 .topstrip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+/* Install app (PWA) */
+.install-link { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; font: inherit; color: #67e8f9; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.install-link:hover { color: #fff; }
+.install-drawer { display: flex; align-items: center; gap: 12px; width: 100%; margin: 14px 0 4px; padding: 12px; border-radius: 12px; border: 1px solid #bfdbfe; background: linear-gradient(135deg, #eff6ff, #ecfeff); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+.install-drawer img { border-radius: 10px; flex-shrink: 0; }
+.install-drawer span { display: grid; flex: 1; min-width: 0; }
+.install-drawer small { color: var(--muted); font-size: 12px; }
+.install-drawer svg { color: var(--brand); flex-shrink: 0; }
+.footer-app { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding: 12px 14px; border: 1px solid #23365c; border-radius: 12px; background: rgba(255,255,255,.04); }
+.footer-app > span { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; min-width: 0; flex: 1 1 180px; }
+.footer-app > span svg { color: var(--accent); grid-row: span 2; }
+.footer-app b { color: #fff; font-size: 14px; }
+.footer-app small { font-size: 12px; color: #94a3b8; }
+.install-modal { position: fixed; inset: 0; z-index: 200; background: rgba(15, 26, 53, .55); display: grid; place-items: center; padding: 16px; }
+.install-card { position: relative; width: min(400px, 100%); background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.3); text-align: left; }
+.install-card h3 { margin: 14px 0 6px; font-size: 20px; }
+.install-x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; cursor: pointer; }
+.install-steps { margin: 6px 0 18px; padding-left: 20px; display: grid; gap: 8px; color: var(--text); }
+.ios-share { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #eff6ff; color: var(--brand); font-size: 13px; vertical-align: middle; }
 .header { background: rgba(255, 255, 255, .97); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
 .header-main { display: flex; align-items: center; gap: 22px; padding-top: 14px; padding-bottom: 14px; }
 .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
@@ -778,7 +798,9 @@ a.chip:hover { border-color: var(--brand); color: var(--brand); }
 
   /* Top strip: one short line */
   .topstrip .wrap { padding-top: 6px; padding-bottom: 6px; font-size: 11px; white-space: nowrap; overflow: hidden; }
-  .topstrip .wrap > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+  .topstrip .wrap > span:first-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; display: block; }
+  .topstrip .wrap { flex-wrap: nowrap; justify-content: space-between; gap: 10px; }
+  .topstrip .topstrip-right { flex-shrink: 0; }
 
   /* Header: [logo] ........ [cart] [menu] / search */
   .header-main { flex-wrap: wrap; gap: 10px 6px; padding: 10px 16px; }

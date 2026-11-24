@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import SearchBox from "./SearchBox";
+import InstallApp from "./InstallApp";
 import { useStore } from "./StoreProvider";
 import { SITE } from "@/data/site";
 import { rupee } from "@/lib/pricing";
@@ -44,10 +45,11 @@ export default function Header({ viewer, categories }) {
       <div className="topstrip">
         <div className="wrap">
           <span><i className="dot" /> Same-day dispatch from Kota · GST invoice on every order</span>
-          <span className="hide-sm" style={{ gap: 18 }}>
+          <span className="topstrip-right" style={{ gap: 18 }}>
+            <InstallApp variant="link" />
             <a href={`tel:${SITE.callSales.tel}`} className="hide-sm"><Icon name="telephone" size={13} /> Sales {SITE.callSales.label}</a>
             <Link href="/track-order" className="hide-sm"><Icon name="truck" size={13} /> Track order</Link>
-            <Link href="/dealer-register"><Icon name="building" size={13} /> Become a dealer</Link>
+            <Link href="/dealer-register" className="hide-sm"><Icon name="building" size={13} /> Become a dealer</Link>
           </span>
         </div>
       </div>
@@ -136,6 +138,7 @@ export default function Header({ viewer, categories }) {
               <Logo />
               <button className="menu-toggle" aria-label="Close menu" onClick={() => setDrawer(false)}><Icon name="close" size={22} /></button>
             </div>
+            <InstallApp variant="drawer" />
             <h4>Account</h4>
             <Link href={accountHref}>{viewer ? `My account (${viewer.name.split(" ")[0]})` : "Sign in / Register"}</Link>
             <Link href="/wishlist">Wishlist <span>{wishlist.slugs.length || ""}</span></Link>

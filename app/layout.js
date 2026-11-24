@@ -9,6 +9,7 @@ import { getCategories } from "@/lib/products";
 import { SITE } from "@/data/site";
 import JsonLd from "@/components/JsonLd";
 import { siteGraph } from "@/lib/schema";
+import { INSTALL_CAPTURE_SCRIPT } from "@/lib/install";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -20,6 +21,7 @@ export const metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: SITE.name, locale: "en_IN", url: "/" },
   twitter: { card: "summary_large_image" },
+  appleWebApp: { capable: true, title: SITE.name, statusBarStyle: "default" },
 };
 
 export const viewport = { themeColor: "#101b35", width: "device-width", initialScale: 1 };
@@ -33,6 +35,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en-IN" data-scroll-behavior="smooth">
       <body>
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_CAPTURE_SCRIPT }} />
         <JsonLd data={siteGraph()} />
         <StoreProvider userId={user?.id || null}>
           <Header viewer={viewer} categories={navCats} />

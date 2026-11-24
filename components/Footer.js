@@ -2,6 +2,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 import { Logo } from "./Header";
 import NewsletterForm from "./NewsletterForm";
+import InstallApp from "./InstallApp";
 import { SITE, bankReady } from "@/data/site";
 
 export default function Footer({ categories = [] }) {
@@ -31,6 +32,10 @@ export default function Footer({ categories = [] }) {
             <li><Icon name="clock" size={16} /> {SITE.hours}</li>
           </ul>
           <div className="footer-badges"><span>GSTIN {SITE.gstin}</span><span>Authorized reseller</span><span>Same-day dispatch</span></div>
+          <div className="footer-app">
+            <span><Icon name="phone" size={18} /> <b>Get the {SITE.name} app</b><small>Install on Android, iPhone or desktop — no app store needed.</small></span>
+            <InstallApp className="btn-sm" />
+          </div>
           <div className="footer-social" aria-label="Follow us">
             {SITE.social.map((s) => <a key={s.name} href={s.url} target="_blank" rel="noopener me">{s.name}</a>)}
           </div>
